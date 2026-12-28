@@ -1,4 +1,6 @@
-import type { Layout } from "../types";
+import { isDpad } from "../dpad";
+import { isPadSticks } from "../pad-sticks";
+import type { Layout, PadSticks } from "../types";
 import {
   deserializeLayoutDocumentV2,
   isLayoutDocumentV2,
@@ -16,6 +18,8 @@ export interface LayoutDocumentV3
   extends Omit<LayoutDocumentV2, "formatVersion"> {
   formatVersion: 3;
   id: string;
+  dpad?: Layout["dpad"];
+  padSticks?: PadSticks;
 }
 
 function asVersion2(document: LayoutDocumentV3): LayoutDocumentV2 {
@@ -28,6 +32,9 @@ export function isLayoutDocumentV3(value: unknown): value is LayoutDocumentV3 {
   if (document.formatVersion !== 3) return false;
   if (document.id !== undefined && typeof document.id !== "string")
     return false;
+  if (document.dpad !== undefined && !isDpad(document.dpad)) return false;
+  if (document.padSticks !== undefined && !isPadSticks(document.padSticks))
+    return false;
   return isLayoutDocumentV2({ ...document, formatVersion: 2 });
 }
 
@@ -38,6 +45,10 @@ export function serializeLayoutDocument(layout: Layout): LayoutDocumentV3 {
     formatVersion: CURRENT_LAYOUT_FORMAT_VERSION,
     id: layout.id ?? "",
     ...rest,
+    ...(layout.dpad ? { dpad: { ...layout.dpad } } : {}),
+    ...(layout.padSticks
+      ? { padSticks: structuredClone(layout.padSticks) }
+      : {}),
   };
 }
 
@@ -49,5 +60,9 @@ export function deserializeLayoutDocumentV3(
     ...deserializeLayoutDocumentV2(asVersion2(document)),
     sourceFormatVersion: 3,
     id: document.id ?? "",
+    ...(document.dpad ? { dpad: { ...document.dpad } } : {}),
+    ...(document.padSticks
+      ? { padSticks: structuredClone(document.padSticks) }
+      : {}),
   };
 }

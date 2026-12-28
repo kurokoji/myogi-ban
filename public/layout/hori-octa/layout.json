@@ -1,0 +1,358 @@
+{
+  "formatVersion": 3,
+  "id": "hori-octa",
+  "name": "HORI OCTA Pad",
+  "stick": {
+    "visible": false,
+    "position": {
+      "x": 112,
+      "y": 145
+    },
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "color": "#c4b5fd",
+    "plateColor": "#141820",
+    "transitionSeconds": 0.02,
+    "easing": "ease"
+  },
+  "buttonDefaults": {
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "size": {
+      "width": 40,
+      "height": 40
+    },
+    "pressedPosition": {},
+    "pressedSize": {},
+    "useCss": true,
+    "color": "#333b49",
+    "pressedColor": "#5b8def",
+    "textColor": "#ffffff",
+    "textSize": 16,
+    "bold": true,
+    "shape": "circle",
+    "transitionSeconds": 0,
+    "easing": "linear"
+  },
+  "buttons": [
+    {
+      "position": {
+        "x": 365,
+        "y": 195
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "A / ×",
+      "textColor": "#86efac",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 195
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "B / ○",
+      "textColor": "#fca5a5",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 365,
+        "y": 140
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "X / □",
+      "textColor": "#93c5fd",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 420,
+        "y": 140
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "Y / △",
+      "textColor": "#fde047",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 425,
+        "y": 70
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "LB / L1",
+      "shape": "pill",
+      "textSize": 12
+    },
+    {
+      "position": {
+        "x": 475,
+        "y": 140
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "RB / R1",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 425,
+        "y": 32
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "LT / L2",
+      "shape": "pill",
+      "textSize": 12
+    },
+    {
+      "position": {
+        "x": 475,
+        "y": 195
+      },
+      "size": {
+        "width": 48,
+        "height": 48
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "RT / R2",
+      "shape": "circle",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 245,
+        "y": 115
+      },
+      "size": {
+        "width": 48,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "View",
+      "shape": "pill",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 315,
+        "y": 115
+      },
+      "size": {
+        "width": 48,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "Menu",
+      "shape": "pill",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 135,
+        "y": 70
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "LS / L3",
+      "shape": "pill",
+      "textSize": 12
+    },
+    {
+      "position": {
+        "x": 135,
+        "y": 32
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "RS / R3",
+      "textSize": 12,
+      "shape": "pill"
+    },
+    {
+      "position": {
+        "x": 180,
+        "y": 198
+      },
+      "size": {
+        "width": 28,
+        "height": 30
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "↑",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 180,
+        "y": 262
+      },
+      "size": {
+        "width": 28,
+        "height": 30
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "↓",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 148,
+        "y": 230
+      },
+      "size": {
+        "width": 30,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "←",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 212,
+        "y": 230
+      },
+      "size": {
+        "width": 30,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "→",
+      "shape": "rounded"
+    }
+  ],
+  "background": {
+    "visible": true,
+    "opacity": 1,
+    "scale": 1,
+    "size": {
+      "width": 560,
+      "height": 330
+    },
+    "image": "background.svg",
+    "useCss": false,
+    "color": "#202632",
+    "borderRadius": 0
+  },
+  "guides": {
+    "vertical": [],
+    "horizontal": []
+  },
+  "mappings": {
+    "buttons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stick": [
+      2010100,
+      1010100,
+      2000100,
+      1000100
+    ]
+  },
+  "padSticks": {
+    "left": {
+      "visible": true,
+      "size": 80,
+      "baseColor": "#151c28",
+      "capColor": "#526078",
+      "pressedColor": "#c4b5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 112,
+      "y": 145,
+      "axisX": 0,
+      "axisY": 1,
+      "button": -1
+    },
+    "right": {
+      "visible": false,
+      "size": 72,
+      "baseColor": "#151c28",
+      "capColor": "#526078",
+      "pressedColor": "#c4b5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 345,
+      "y": 235,
+      "axisX": 2,
+      "axisY": 3,
+      "button": 11
+    }
+  }
+}

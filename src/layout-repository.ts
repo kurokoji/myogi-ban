@@ -55,7 +55,7 @@ function removeUnreferencedAssets(layoutDir: string, layout: Layout): void {
   for (const entry of fs.readdirSync(layoutDir, { withFileTypes: true })) {
     if (
       entry.isFile() &&
-      /\.(?:png|jpe?g|webp|gif)$/i.test(entry.name) &&
+      /\.(?:png|jpe?g|webp|gif|svg)$/i.test(entry.name) &&
       !referenced.has(entry.name)
     ) {
       fs.unlinkSync(path.join(layoutDir, entry.name));

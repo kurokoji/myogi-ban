@@ -67,6 +67,10 @@ export function cloneLayout(layout: Layout): Layout {
   return {
     ...layout,
     stick: { ...layout.stick },
+    ...(layout.dpad ? { dpad: { ...layout.dpad } } : {}),
+    ...(layout.padSticks
+      ? { padSticks: structuredClone(layout.padSticks) }
+      : {}),
     defaultbuttons: { ...layout.defaultbuttons },
     background: { ...layout.background },
     buttons: layout.buttons.map((button) => ({ ...button })),

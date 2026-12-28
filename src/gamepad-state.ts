@@ -1,3 +1,4 @@
+import { readDpad } from "./dpad";
 import {
   type ButtonMapping,
   type GamepadManager,
@@ -5,9 +6,13 @@ import {
   type StickMapping,
 } from "./gamepad";
 import type { InputFrame } from "./native-input";
+import { readPadStickStates } from "./pad-sticks";
+import type { PadStickStates } from "./types";
 import { type GamepadState, type Layout, STICK_NAMES } from "./types";
 
 export interface GamepadSnapshot {
+  dpad?: boolean[];
+  padSticks?: PadStickStates;
   stickClass: string;
   stickStatus: boolean[];
   pressedButtons: boolean[];
@@ -20,9 +25,15 @@ export function areGamepadStatesEqual(
   next: GamepadState,
 ): boolean {
   return (
+    previous.dpad?.join() === next.dpad?.join() &&
     previous.stick === next.stick &&
     previous.connected === next.connected &&
     previous.layout === next.layout &&
+    (["left", "right"] as const).every((side) => {
+      const a = previous.padSticks?.[side];
+      const b = next.padSticks?.[side];
+      return a?.x === b?.x && a?.y === b?.y && a?.pressed === b?.pressed;
+    }) &&
     previous.buttons.length === next.buttons.length &&
     previous.buttons.every((pressed, index) => pressed === next.buttons[index])
   );
@@ -37,6 +48,10 @@ export function gamepadStateForBroadcast(
 
 export function createEmptySnapshot(layout: Layout): GamepadSnapshot {
   return {
+    ...readDpad(layout, () => false),
+    ...(layout.padSticks
+      ? { padSticks: readPadStickStates(layout.padSticks, [], []) }
+      : {}),
     stickClass: "stick",
     stickStatus: [false, false, false, false],
     pressedButtons: Array.from({ length: layout.totalbuttonshow }, () => false),
@@ -71,11 +86,21 @@ export function snapshotFromInputFrame(
   );
 
   return {
+    ...readDpad(layout, isPressed),
     stickClass,
     stickStatus,
     pressedButtons,
     inputs,
     statusChanged: inputs.length > 0,
+    ...(layout.padSticks
+      ? {
+          padSticks: readPadStickStates(
+            layout.padSticks,
+            frame.axes,
+            frame.buttons,
+          ),
+        }
+      : {}),
   };
 }
 
@@ -113,5 +138,21 @@ export function readGamepadSnapshot(
     },
   );
 
-  return { stickClass, stickStatus, pressedButtons, inputs, statusChanged };
+  return {
+    stickClass,
+    stickStatus,
+    pressedButtons,
+    inputs,
+    ...readDpad(layout, (i) => gamepadManager.isButtonPressed(i, gamepad)),
+    statusChanged,
+    ...(layout.padSticks
+      ? {
+          padSticks: readPadStickStates(
+            layout.padSticks,
+            gamepad.axes,
+            gamepad.buttons.map((b) => b.pressed),
+          ),
+        }
+      : {}),
+  };
 }

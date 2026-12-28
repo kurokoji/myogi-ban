@@ -24,6 +24,7 @@ import { ConfirmationModal } from "./components/editor/ConfirmationModal";
 import { DragCoordinateTooltip } from "./components/editor/DragCoordinateTooltip";
 import { InspectorTabs } from "./components/editor/InspectorTabs";
 import { ObsSetupPanel } from "./components/editor/ObsSetupPanel";
+import { PadStickSettingsPanel } from "./components/editor/PadStickSettingsPanel";
 import { PreviewGuides } from "./components/editor/PreviewGuides";
 import { PreviewRuler } from "./components/editor/PreviewRuler";
 import { PreviewZoomControls } from "./components/editor/PreviewZoomControls";
@@ -682,6 +683,19 @@ function EditorApp(): React.ReactElement {
                 layout={layout}
                 stickClass={snapshot.stickClass}
                 pressedButtons={snapshot.pressedButtons}
+                dpad={snapshot.dpad}
+                onDpadPositionChange={(position) =>
+                  updateLayout((next) => {
+                    if (next.dpad) Object.assign(next.dpad, position);
+                  })
+                }
+                padSticks={snapshot.padSticks}
+                onPadStickPositionChange={(side, position) =>
+                  updateLayout((next) => {
+                    if (next.padSticks)
+                      Object.assign(next.padSticks[side], position);
+                  })
+                }
                 backgroundOpacity={layout.background.opacity}
                 editorMode
                 selectedButtonIndex={selectedButtonIndex}
@@ -726,47 +740,59 @@ function EditorApp(): React.ReactElement {
       <aside id="inspector" onPointerDownCapture={beginLayoutDrag}>
         <InspectorTabs
           activeTab={resolveInspectorTarget(selection)}
-          tabs={visibleInspectorTargets().map((target) => ({
-            value: target,
-            label: t(target),
-            content:
-              target === "background" ? (
-                <BackgroundSettingsPanel
+          tabs={[
+            ...visibleInspectorTargets().map((target) => ({
+              value: target,
+              label: t(target),
+              content:
+                target === "background" ? (
+                  <BackgroundSettingsPanel
+                    layout={layout}
+                    fileInputRef={fileInputRef}
+                    updateLayout={updateLayout}
+                    uploadImage={uploadImage}
+                    openImagePicker={openImagePicker}
+                  />
+                ) : target === "stick" ? (
+                  <StickSettingsPanel
+                    layout={layout}
+                    updateLayout={updateLayout}
+                    aspectRatioLinked={stickAspectRatioLinked}
+                    onAspectRatioLinkedChange={setStickAspectRatioLinked}
+                    assigningTarget={assigningTarget}
+                    assignmentName={assignmentName}
+                    cancelAssignment={cancelAssignment}
+                  />
+                ) : (
+                  <ButtonSettingsPanel
+                    layout={layout}
+                    assigningTarget={assigningTarget}
+                    assignmentName={assignmentName}
+                    selectedButtonIndex={selectedButtonIndex}
+                    selectedButtonIndexes={selectedButtonIndexes}
+                    updateLayout={updateLayout}
+                    updateSelectedButtons={updateSelectedButtons}
+                    onAddButton={addButton}
+                    onDeleteSelectedButtons={deleteSelectedButtons}
+                    onSelectedButtonChange={selectButtonForSettings}
+                    openImagePicker={openImagePicker}
+                    cancelAssignment={cancelAssignment}
+                    aspectRatioLinked={buttonAspectRatioLinked}
+                    onAspectRatioLinkedChange={setButtonAspectRatioLinked}
+                  />
+                ),
+            })),
+            {
+              value: "padSticks",
+              label: t("padSticks"),
+              content: (
+                <PadStickSettingsPanel
                   layout={layout}
-                  fileInputRef={fileInputRef}
                   updateLayout={updateLayout}
-                  uploadImage={uploadImage}
-                  openImagePicker={openImagePicker}
-                />
-              ) : target === "stick" ? (
-                <StickSettingsPanel
-                  layout={layout}
-                  updateLayout={updateLayout}
-                  aspectRatioLinked={stickAspectRatioLinked}
-                  onAspectRatioLinkedChange={setStickAspectRatioLinked}
-                  assigningTarget={assigningTarget}
-                  assignmentName={assignmentName}
-                  cancelAssignment={cancelAssignment}
-                />
-              ) : (
-                <ButtonSettingsPanel
-                  layout={layout}
-                  assigningTarget={assigningTarget}
-                  assignmentName={assignmentName}
-                  selectedButtonIndex={selectedButtonIndex}
-                  selectedButtonIndexes={selectedButtonIndexes}
-                  updateLayout={updateLayout}
-                  updateSelectedButtons={updateSelectedButtons}
-                  onAddButton={addButton}
-                  onDeleteSelectedButtons={deleteSelectedButtons}
-                  onSelectedButtonChange={selectButtonForSettings}
-                  openImagePicker={openImagePicker}
-                  cancelAssignment={cancelAssignment}
-                  aspectRatioLinked={buttonAspectRatioLinked}
-                  onAspectRatioLinkedChange={setButtonAspectRatioLinked}
                 />
               ),
-          }))}
+            },
+          ]}
         />
       </aside>
     </MantineProvider>

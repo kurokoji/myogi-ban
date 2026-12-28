@@ -145,8 +145,11 @@ function ViewerApp(): React.ReactElement {
         if (nativeInput) return;
         setSnapshot({
           ...createEmptySnapshot(nextLayout),
+          dpad: state.dpad,
           stickClass: state.stick,
           pressedButtons: state.buttons,
+          padSticks:
+            state.padSticks ?? createEmptySnapshot(nextLayout).padSticks,
         });
       };
       socket.onclose = () => {
@@ -206,6 +209,8 @@ function ViewerApp(): React.ReactElement {
         layout={layout}
         stickClass={snapshot.stickClass}
         pressedButtons={snapshot.pressedButtons}
+        dpad={snapshot.dpad}
+        padSticks={snapshot.padSticks}
         backgroundOpacity={layout.background.opacity}
       />
     </div>

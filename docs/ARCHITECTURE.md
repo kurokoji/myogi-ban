@@ -75,8 +75,8 @@ WebSocketは同じポートで待ち受け、`PUT /api/state` された状態を
 ## レイアウトデータ
 
 レイアウトは、UIとViewerが扱う実行時モデルと、ディスク上のJSON形式を分離しています。
-`src/layout-document/v1.ts` は旧JSONの互換読込、`v2.ts` は現行JSONの検証・変換、`index.ts` は形式判定を担当します。
-旧形式は読み込めますが、新規保存は常に `formatVersion: 2` です。
+`src/layout-document/v1.ts` は旧JSONの互換読込、`v2.ts` は構造化JSONの検証・変換、`v3.ts` はIDとPadスティック設定の検証・変換、`index.ts` は形式判定を担当します。
+旧形式は読み込めますが、新規保存は常に `formatVersion: 3` です。
 共有用の `.myogi` はZIP形式で、ルートの `layout.json` と `assets/` 配下の参照画像だけを格納します。
 クライアントは検証済みパッケージの概要を表示し、ユーザーの確定後にだけインポートAPIへ送信します。
 インポートAPIはパッケージ全体を検証して同一ファイルシステム上の一時ディレクトリへ展開し、成功時だけユーザーレイアウトへrenameします。同名レイアウトは上書きせず連番名で保存します。
@@ -89,6 +89,7 @@ interface Layout {
   totalbuttonshow: number;
   showstick: boolean;
   stick: StickLayout;
+  padSticks?: Record<"left" | "right", PadStickLayout>;
   defaultbuttons: ButtonLayout;
   buttons: ButtonLayout[];
   background: BackgroundConfig;
@@ -102,6 +103,8 @@ interface Layout {
 保存時のv2 JSONでは座標と寸法を数値で記録し、ボタンは表示中の要素だけを保存します。
 `formatVersion` はアプリのバージョンから独立しているため、保存形式が変わらないアプリアップデートでは更新しません。
 `ensureLayoutDefaults()` が旧JSONや省略値に対して現在のデフォルト値を補完します。
+
+`padSticks` は左右独立したPad用アナログスティックです。各設定は表示、中心座標、直径、ベース/キャップ/押し込み色、X/Y入力軸番号、軸反転、デッドゾーン、押し込みボタン番号（-1で未割り当て）を持ちます。省略時は非表示で、従来の `stick` の動作を維持します。`src/pad-sticks.ts` が入力の読み取りと検証を担当し、ブラウザーとネイティブ入力で同じ処理を使用します。状態の `padSticks.left/right` は `x` / `y`（-1〜1）と `pressed` を持ち、WebSocket配信にも含まれます。
 CSS描画ボタンは `cssShape` で `"circle"`、`"rounded"`、`"square"` を指定できます。
 ボタンの `rotation` は度数文字列で、画像ボタンとCSS描画ボタンの両方に適用されます。
 エディタのガイド線は `guides.vertical` と `guides.horizontal` に背景左上基準の座標として保存されます。

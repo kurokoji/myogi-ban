@@ -116,6 +116,10 @@ export function useEditorGamepad(options: UseEditorGamepadOptions) {
           setSnapshot(nextSnapshot);
 
           const state: GamepadState = {
+            ...(nextSnapshot.dpad ? { dpad: nextSnapshot.dpad } : {}),
+            ...(nextSnapshot.padSticks
+              ? { padSticks: nextSnapshot.padSticks }
+              : {}),
             stick: nextSnapshot.stickClass,
             buttons: nextSnapshot.pressedButtons,
             connected: true,

@@ -1,5 +1,7 @@
 import { MAX_VISIBLE_BUTTONS } from "./app-constants";
+import { isDpad } from "./dpad";
 import { deserializeLayoutDocument } from "./layout-document";
+import { isPadSticks } from "./pad-sticks";
 import type { Layout } from "./types";
 
 export class InvalidLayoutError extends Error {
@@ -84,6 +86,9 @@ export function validateImportedLayout(
   }
   if ("defaultbuttons" in value) validateButton(value.defaultbuttons);
   if ("stick" in value && !object(value.stick)) throw new InvalidLayoutError();
+  if ("dpad" in value && !isDpad(value.dpad)) throw new InvalidLayoutError();
+  if ("padSticks" in value && !isPadSticks(value.padSticks))
+    throw new InvalidLayoutError();
   if ("background" in value && !object(value.background))
     throw new InvalidLayoutError();
   if ("guides" in value && !object(value.guides))

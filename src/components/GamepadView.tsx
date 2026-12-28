@@ -9,10 +9,12 @@ import {
   useGamepadPointerDrag,
 } from "../hooks/useGamepadPointerDrag";
 import { layoutAssetDirectory } from "../layout-image";
-import type { Layout } from "../types";
+import type { Layout, PadStickSide, PadStickStates } from "../types";
 import { EditorContextMenu } from "./editor/EditorContextMenu";
 import { ButtonLayer } from "./gamepad/ButtonLayer";
+import { DpadLayer } from "./gamepad/DpadLayer";
 import { GamepadBackgroundLayer } from "./gamepad/GamepadBackgroundLayer";
+import { PadStickLayer } from "./gamepad/PadStickLayer";
 import { normalizedRect, pointerToLocal } from "./gamepad/pointer-geometry";
 import { SelectionOverlays } from "./gamepad/SelectionOverlays";
 import { StickDirectionZones } from "./gamepad/StickDirectionZones";
@@ -22,6 +24,13 @@ const STICK_SELECTION_SIZE = 96;
 const SELECTION_BOUNDS_PADDING = 12;
 
 export interface GamepadViewProps {
+  onPadStickPositionChange?: (
+    side: PadStickSide,
+    position: { x: number; y: number },
+  ) => void;
+  dpad?: boolean[];
+  onDpadPositionChange?: (position: { x: number; y: number }) => void;
+  padSticks?: PadStickStates;
   layout: Layout;
   stickClass: string;
   pressedButtons: boolean[];
@@ -682,6 +691,24 @@ export function GamepadView(props: GamepadViewProps): React.ReactElement {
           onButtonContextMenu={(index, event) =>
             openContextMenu(event, { type: "button", index })
           }
+        />
+        {layout.dpad?.visible && (
+          <DpadLayer
+            pad={layout.dpad}
+            pressed={props.dpad}
+            editorMode={editorMode}
+            onPositionChange={(_, p) => props.onDpadPositionChange?.(p)}
+            onDragStart={onLayoutDragStart}
+            onDragEnd={onLayoutDragEnd}
+          />
+        )}
+        <PadStickLayer
+          sticks={layout.padSticks}
+          states={props.padSticks}
+          editorMode={editorMode}
+          onPositionChange={props.onPadStickPositionChange}
+          onDragStart={onLayoutDragStart}
+          onDragEnd={onLayoutDragEnd}
         />
         <SelectionOverlays
           selectionRect={selectionRect}

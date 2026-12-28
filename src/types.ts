@@ -42,6 +42,40 @@ export interface StickLayout {
   cssEasing?: string;
 }
 
+export interface DpadLayout {
+  visible: boolean;
+  x: number;
+  y: number;
+  size: number;
+}
+export type PadStickSide = "left" | "right";
+
+export interface PadStickLayout {
+  visible: boolean;
+  x: number;
+  y: number;
+  size: number;
+  baseColor: string;
+  capColor: string;
+  pressedColor: string;
+  axisX: number;
+  axisY: number;
+  button: number;
+  deadzone: number;
+  invertX: boolean;
+  invertY: boolean;
+}
+
+export type PadSticks = Record<PadStickSide, PadStickLayout>;
+
+export interface PadStickState {
+  x: number;
+  y: number;
+  pressed: boolean;
+}
+
+export type PadStickStates = Record<PadStickSide, PadStickState>;
+
 export interface BackgroundConfig {
   show: boolean;
   opacity: number;
@@ -68,6 +102,8 @@ export interface Layout {
   totalbuttonshow: number;
   showstick: boolean;
   stick: StickLayout;
+  dpad?: DpadLayout;
+  padSticks?: PadSticks;
   defaultbuttons: ButtonLayout;
   buttons: ButtonLayout[];
   background: BackgroundConfig;
@@ -77,6 +113,8 @@ export interface Layout {
 }
 
 export interface GamepadState {
+  dpad?: boolean[];
+  padSticks?: PadStickStates;
   stick: string;
   buttons: boolean[];
   connected: boolean;

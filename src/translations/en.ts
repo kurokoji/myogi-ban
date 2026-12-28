@@ -1,6 +1,25 @@
 import type { TranslationKey } from "./keys";
 
 export const enTranslation = {
+  dpad: "D-pad",
+  padSticks: "Sticks & D-pad",
+  leftPadStick: "Left stick",
+  rightPadStick: "Right stick",
+  showPadStick: "Show",
+  padStickX: "X position (px)",
+  padStickY: "Y position (px)",
+  padStickSize: "Diameter (px)",
+  padAxisX: "Horizontal input axis",
+  padAxisY: "Vertical input axis",
+  padStickButton: "Stick click button",
+  padDeadzone: "Deadzone",
+  padInvertX: "Invert horizontal",
+  padInvertY: "Invert vertical",
+  padBaseColor: "Base color",
+  padCapColor: "Cap color",
+  padPressedColor: "Pressed color",
+  padStickInputHint:
+    "Standard axes: left 0/1, right 2/3. Set the stick click button to -1 to leave it unassigned.",
   appTitle: "Myogi Ban",
   obsSetupTitle: "OBS",
   obs: "Viewer",

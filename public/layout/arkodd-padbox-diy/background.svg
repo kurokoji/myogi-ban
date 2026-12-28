@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="410" viewBox="0 0 560 410">
+<title>PadBox DIY</title>
+<defs>
+<linearGradient id="shell" x2="0" y2="1">
+<stop stop-color="#8054c7" offset="0"/><stop stop-color="#492581" offset="1"/>
+</linearGradient>
+</defs>
+<path d="M45 79 L140 79 Q155 79 169 43 Q186 3 217 3 H459 C524 3 556 71 556 222 Q556 402 481 402 H126 Q4 402 4 235 V161 Q4 99 45 79Z" transform="translate(0 6)" fill="#261242"/>
+<path d="M45 79 L140 79 Q155 79 169 43 Q186 3 217 3 H459 C524 3 556 71 556 222 Q556 402 481 402 H126 Q4 402 4 235 V161 Q4 99 45 79Z" fill="url(#shell)" stroke="#361b61" stroke-width="3"/>
+<path d="M46 83 H141 Q159 83 173 45 Q188 7 218 7 H459" stroke="#b699ed" fill="none"/>
+</svg>

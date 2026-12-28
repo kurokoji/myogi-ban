@@ -28,6 +28,31 @@ const PNG_BYTES = Uint8Array.from([
   0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
 ]);
 
+test("LayoutRepository imports an SVG background with its correct image type", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "myogi-ban-svg-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const user = join(root, "user");
+  const repository = new LayoutRepository({
+    builtinLayoutDir: join(root, "builtin"),
+    userLayoutDir: user,
+    defaultLayoutFile: join(root, "default.json"),
+  });
+  const layout = createDefaultLayout();
+  layout.background.image = "background.svg";
+  const bytes = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg"><rect width="20" height="20"/></svg>',
+  );
+  const archive = await createLayoutPackage(layout, async () => bytes);
+
+  const result = await repository.importPackage(archive);
+
+  assert.equal(result.layout.background.image, "background.svg");
+  assert.deepEqual(
+    readFileSync(join(user, result.layout.id, "background.svg")),
+    bytes,
+  );
+});
+
 test("collectLayoutAssets returns safe unique image names", () => {
   const assets = collectLayoutAssets({
     background: { image: "images/background.png" },
@@ -497,6 +522,8 @@ test("LayoutRepository save removes unreferenced assets", (t) => {
   mkdirSync(custom, { recursive: true });
   writeFileSync(join(custom, "keep.png"), "keep");
   writeFileSync(join(custom, "stale.png"), "stale");
+  writeFileSync(join(custom, "keep.svg"), "keep");
+  writeFileSync(join(custom, "stale.svg"), "stale");
   const repository = new LayoutRepository({
     builtinLayoutDir: join(root, "builtin"),
     userLayoutDir: user,
@@ -504,10 +531,13 @@ test("LayoutRepository save removes unreferenced assets", (t) => {
   });
   const layout = createDefaultLayout();
   layout.background.image = "keep.png";
+  layout.buttons[0].img = "keep.svg";
 
   repository.save("custom", layout);
 
   assert.equal(existsSync(join(custom, "keep.png")), true);
   assert.equal(existsSync(join(custom, "stale.png")), false);
+  assert.equal(existsSync(join(custom, "keep.svg")), true);
+  assert.equal(existsSync(join(custom, "stale.svg")), false);
   assert.equal(existsSync(join(custom, "layout.json")), true);
 });

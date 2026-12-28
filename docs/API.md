@@ -174,6 +174,10 @@ Myogi Banはローカルサーバー上でREST APIとWebSocketを提供します
   "stick": "stick stick-up",
   "buttons": [true, false, false, true],
   "connected": true,
+  "padSticks": {
+    "left": { "x": 0.5, "y": -0.25, "pressed": false },
+    "right": { "x": 0, "y": 0, "pressed": true }
+  },
   "layout": {}
 }
 ```
@@ -185,6 +189,8 @@ Myogi Banはローカルサーバー上でREST APIとWebSocketを提供します
 ```
 
 ### 現在の状態取得
+
+`padSticks` はPad用アナログスティックの任意フィールドです。左右それぞれに正規化した `x` / `y`（-1〜1）と押し込み状態 `pressed` を含み、WebSocketの `state` にも同じ形式で配信されます。
 
 直近に送信されたゲームパッド状態を取得します。未送信の場合は `{}` を返します。
 

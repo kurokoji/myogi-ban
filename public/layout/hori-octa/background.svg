@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330">
+  <title>hori-octa controller background</title>
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#353945"/>
+      <stop offset="1" stop-color="#161820"/>
+    </linearGradient>
+  </defs>
+  <!-- Shoulder housings sit behind the live buttons. -->
+  <rect x="95" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
+  <rect x="84" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
+  <rect x="385" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
+  <rect x="374" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
+  <!-- Native cubic curves retain a smooth silhouette at any scale. -->
+  <path d="M 101 79 C 160 70 218 87 280 85 C 350 82 420 67 470 82 C 514 96 529 135 532 183 C 535 226 546 290 519 311 C 493 331 458 315 430 291 C 410 273 399 263 370 268 C 310 279 251 279 195 269 C 166 264 154 289 126 310 C 102 329 60 330 37 306 C 15 281 31 219 39 176 C 49 121 60 86 101 79 Z" fill="url(#shell)" stroke="#656879" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M 70 207 L 87 290" fill="none" stroke="#596172" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 65 253 L 78 250" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 65 262 L 78 259" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 65 271 L 78 268" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 65 280 L 78 277" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 65 289 L 78 286" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 490 207 L 473 290" fill="none" stroke="#596172" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 485 253 L 498 250" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 485 262 L 498 259" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 485 271 L 498 268" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 485 280 L 498 277" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 485 289 L 498 286" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="259" y="96" width="42" height="4" rx="2" fill="#c4b5fd"/>
+  <!-- The d-pad center aligns with the live buttons. Stick bases are independent components. -->
+  <circle cx="180" cy="230" r="52" fill="#151c28" stroke="#576479" stroke-width="2"/>
+  <rect x="166" y="216" width="28" height="28" rx="5" fill="#333b49"/>
+  <rect x="260" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="269" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="278" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="287" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="296" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+</svg>

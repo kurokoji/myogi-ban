@@ -1,3 +1,5 @@
+import { isSvgImage } from "./svg-image";
+
 export function resolveAvailableAssetName(
   requestedName: string,
   existingNames: ReadonlySet<string>,
@@ -29,6 +31,7 @@ const EXTENSIONS: Record<string, string[]> = {
   "image/jpeg": ["jpg", "jpeg"],
   "image/webp": ["webp"],
   "image/gif": ["gif"],
+  "image/svg+xml": ["svg"],
 };
 export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 
@@ -45,6 +48,7 @@ export function detectImageMimeType(bytes: Uint8Array): string | undefined {
     return "image/gif";
   if (header.startsWith("RIFF") && header.slice(8, 12) === "WEBP")
     return "image/webp";
+  if (isSvgImage(bytes)) return "image/svg+xml";
   return undefined;
 }
 

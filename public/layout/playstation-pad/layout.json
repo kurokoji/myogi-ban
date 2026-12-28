@@ -1,0 +1,314 @@
+{
+  "formatVersion": 3,
+  "id": "playstation-pad",
+  "name": "PS4 / PS5 Pad",
+  "stick": {
+    "visible": false,
+    "position": {
+      "x": 190,
+      "y": 235
+    },
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "color": "#93c5fd",
+    "plateColor": "#141820",
+    "transitionSeconds": 0.02,
+    "easing": "ease"
+  },
+  "buttonDefaults": {
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "size": {
+      "width": 40,
+      "height": 40
+    },
+    "pressedPosition": {},
+    "pressedSize": {},
+    "useCss": true,
+    "color": "#333b49",
+    "pressedColor": "#5b8def",
+    "textColor": "#ffffff",
+    "textSize": 16,
+    "bold": true,
+    "shape": "circle",
+    "transitionSeconds": 0,
+    "easing": "linear"
+  },
+  "buttons": [
+    {
+      "position": {
+        "x": 440,
+        "y": 193
+      },
+      "size": {
+        "width": 40,
+        "height": 40
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "×",
+      "textColor": "#93c5fd"
+    },
+    {
+      "position": {
+        "x": 483,
+        "y": 150
+      },
+      "size": {
+        "width": 40,
+        "height": 40
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "○",
+      "textColor": "#fca5a5"
+    },
+    {
+      "position": {
+        "x": 397,
+        "y": 150
+      },
+      "size": {
+        "width": 40,
+        "height": 40
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "□",
+      "textColor": "#f9a8d4"
+    },
+    {
+      "position": {
+        "x": 440,
+        "y": 107
+      },
+      "size": {
+        "width": 40,
+        "height": 40
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "△",
+      "textColor": "#86efac"
+    },
+    {
+      "position": {
+        "x": 135,
+        "y": 70
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "L1",
+      "shape": "pill"
+    },
+    {
+      "position": {
+        "x": 425,
+        "y": 70
+      },
+      "size": {
+        "width": 90,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "R1",
+      "shape": "pill"
+    },
+    {
+      "position": {
+        "x": 135,
+        "y": 32
+      },
+      "size": {
+        "width": 70,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "L2",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 425,
+        "y": 32
+      },
+      "size": {
+        "width": 70,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "R2",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 245,
+        "y": 115
+      },
+      "size": {
+        "width": 48,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "Share",
+      "shape": "pill",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 315,
+        "y": 115
+      },
+      "size": {
+        "width": 58,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "Options",
+      "shape": "pill",
+      "textSize": 11
+    },
+    {
+      "position": {
+        "x": 112,
+        "y": 118
+      },
+      "size": {
+        "width": 28,
+        "height": 30
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "↑",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 112,
+        "y": 182
+      },
+      "size": {
+        "width": 28,
+        "height": 30
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "↓",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 80,
+        "y": 150
+      },
+      "size": {
+        "width": 30,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "←",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 144,
+        "y": 150
+      },
+      "size": {
+        "width": 30,
+        "height": 28
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "→",
+      "shape": "rounded"
+    }
+  ],
+  "background": {
+    "visible": true,
+    "opacity": 1,
+    "scale": 1,
+    "size": {
+      "width": 560,
+      "height": 330
+    },
+    "image": "background.svg",
+    "useCss": false,
+    "color": "#202632",
+    "borderRadius": 0
+  },
+  "guides": {
+    "vertical": [],
+    "horizontal": []
+  },
+  "mappings": {
+    "buttons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14,
+      15
+    ],
+    "stick": [
+      2010100,
+      1010100,
+      2000100,
+      1000100
+    ]
+  },
+  "padSticks": {
+    "left": {
+      "visible": true,
+      "size": 80,
+      "baseColor": "#151c28",
+      "capColor": "#526078",
+      "pressedColor": "#93c5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 190,
+      "y": 235,
+      "axisX": 0,
+      "axisY": 1,
+      "button": 10
+    },
+    "right": {
+      "visible": true,
+      "size": 72,
+      "baseColor": "#151c28",
+      "capColor": "#526078",
+      "pressedColor": "#93c5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 345,
+      "y": 235,
+      "axisX": 2,
+      "axisY": 3,
+      "button": 11
+    }
+  }
+}

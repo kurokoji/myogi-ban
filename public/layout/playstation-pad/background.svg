@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330">
+  <title>playstation-pad controller background</title>
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eaeff6"/>
+      <stop offset="1" stop-color="#9facc0"/>
+    </linearGradient>
+  </defs>
+  <!-- Shoulder housings sit behind the live buttons. -->
+  <rect x="95" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
+  <rect x="84" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
+  <rect x="385" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
+  <rect x="374" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
+  <!-- Native cubic curves retain a smooth silhouette at any scale. -->
+  <path d="M 104 78 C 160 67 202 78 230 79 C 266 77 298 77 330 79 C 376 73 423 67 465 84 C 496 96 510 135 522 183 C 534 232 549 291 520 315 C 494 338 449 321 425 295 C 402 269 391 264 363 267 C 330 271 311 244 280 244 C 243 244 223 318 183 319 C 149 317 152 289 127 305 C 99 324 60 337 37 311 C 13 285 33 218 44 173 C 57 119 65 88 104 78 Z" fill="url(#shell)" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="157" y="98" width="228" height="172" rx="58" fill="#252d3b" stroke="#536176"/>
+  <rect x="230" y="81" width="100" height="18" rx="6" fill="#60a5fa"/>
+  <rect x="233" y="44" width="94" height="47" rx="10" fill="#222a38" stroke="#697689"/>
+  <path d="M 241 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 248 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 255 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 262 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 269 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 276 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 283 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 290 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 297 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 304 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 311 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M 318 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
+  <!-- The d-pad center aligns with the live buttons. Stick bases are independent components. -->
+  <circle cx="112" cy="150" r="52" fill="#151c28" stroke="#576479" stroke-width="2"/>
+  <rect x="98" y="136" width="28" height="28" rx="5" fill="#333b49"/>
+  <rect x="260" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="269" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="278" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="287" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <rect x="296" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+</svg>
