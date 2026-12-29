@@ -1,6 +1,14 @@
 import type { TranslationKey } from "./keys";
 
 export const enTranslation = {
+  dpadShape: "Shape",
+  dpadSplit: "Split",
+  dpadCross: "Cross",
+  dpadDisc: "Disc",
+  dpadColor: "Key color",
+  dpadPressedColor: "Pressed color",
+  dpadShowBase: "Show base",
+  dpadShowArrows: "Show arrows",
   dpad: "D-pad",
   padSticks: "Sticks & D-pad",
   leftPadStick: "Left stick",

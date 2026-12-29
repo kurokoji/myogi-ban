@@ -283,6 +283,12 @@
     "visible": true,
     "x": 207,
     "y": 229,
-    "size": 94
+    "size": 94,
+    "shape": "cross",
+    "showBase": true,
+    "showArrows": false,
+    "color": "#39393c",
+    "baseColor": "#212123",
+    "pressedColor": "#0078ec"
   }
 }

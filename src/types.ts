@@ -43,6 +43,12 @@ export interface StickLayout {
 }
 
 export interface DpadLayout {
+  showBase?: boolean;
+  showArrows?: boolean;
+  baseColor?: string;
+  color?: string;
+  pressedColor?: string;
+  shape?: "split" | "cross" | "disc";
   visible: boolean;
   x: number;
   y: number;

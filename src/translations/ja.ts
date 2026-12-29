@@ -1,4 +1,12 @@
 export const jaTranslation = {
+  dpadShape: "形状",
+  dpadSplit: "分割",
+  dpadCross: "十字",
+  dpadDisc: "円盤",
+  dpadColor: "通常色",
+  dpadPressedColor: "押下色",
+  dpadShowBase: "台座を表示",
+  dpadShowArrows: "矢印を表示",
   dpad: "十字キー",
   padSticks: "スティック・十字キー",
   leftPadStick: "左スティック",

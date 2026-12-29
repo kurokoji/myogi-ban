@@ -212,10 +212,140 @@ test("pad settings add and resize the D-pad independently", () => {
     />,
   );
   const pad = within(view.getByRole("group", { name: "dpad" }));
-  fireEvent.click(pad.getByRole("switch"));
+  fireEvent.click(pad.getByRole("switch", { name: "showPadStick" }));
   fireEvent.change(pad.getByLabelText("padStickSize"), {
     target: { value: "108" },
   });
   assert.equal(layout.dpad?.visible, true);
   assert.equal(layout.dpad?.size, 108);
+});
+
+test("D-pad shape selection survives saving and renders distinct directional keys", async () => {
+  const { deserializeLayoutDocument, serializeLayoutDocument } = await import(
+    "../src/layout-document"
+  );
+  const layout = createDefaultLayout();
+  layout.dpad = { visible: true, x: 100, y: 100, size: 90 };
+  const panel = renderComponent(
+    <PadStickSettingsPanel
+      layout={layout}
+      updateLayout={(update) => update(layout)}
+    />,
+  );
+  const select = panel.getByLabelText("dpadShape") as HTMLSelectElement;
+  assert.equal(select.value, "split");
+  const shapes = new Set<string | null>();
+  for (const shape of ["split", "cross", "disc"]) {
+    fireEvent.change(select, { target: { value: shape } });
+    const saved = deserializeLayoutDocument(serializeLayoutDocument(layout));
+    assert.equal(saved.dpad?.shape, shape);
+    const view = renderComponent(
+      <GamepadView
+        layout={saved}
+        stickClass="stick"
+        pressedButtons={[]}
+        dpad={[true, false, false, true]}
+      />,
+    );
+    const pad = view.getByRole("img", { name: "dpad" });
+    assert.equal(pad.querySelectorAll("[data-pressed=true]").length, 2);
+    const key = pad.querySelector("[data-direction=up] path");
+    assert.ok(key);
+    shapes.add(key.getAttribute("d"));
+    view.unmount();
+  }
+  assert.equal(shapes.size, 3);
+});
+
+test("D-pad colors apply to the base, idle and diagonal directions after saving", async () => {
+  const { deserializeLayoutDocument, serializeLayoutDocument } = await import(
+    "../src/layout-document"
+  );
+  const layout = createDefaultLayout();
+  layout.dpad = { visible: true, x: 100, y: 100, size: 90 };
+  const panel = renderComponent(
+    <PadStickSettingsPanel
+      layout={layout}
+      updateLayout={(update) => update(layout)}
+    />,
+  );
+  const settings = within(panel.getByRole("group", { name: "dpad" }));
+  for (const [label, value] of [
+    ["padBaseColor", "#ffcc00"],
+    ["dpadColor", "#ffffff"],
+    ["dpadPressedColor", "#bc0123"],
+  ]) {
+    fireEvent.change(settings.getByLabelText(label), { target: { value } });
+  }
+  panel.unmount();
+  const saved = deserializeLayoutDocument(serializeLayoutDocument(layout));
+  const view = renderComponent(
+    <GamepadView
+      layout={saved}
+      stickClass="stick"
+      pressedButtons={[]}
+      dpad={[true, false, false, true]}
+    />,
+  );
+  const pad = view.getByRole("img", { name: "dpad" });
+  assert.equal(pad.querySelector("circle")?.getAttribute("fill"), "#ffcc00");
+  assert.deepEqual(
+    Array.from(
+      pad.querySelectorAll("[data-direction] path:first-child"),
+      (el) => el.getAttribute("fill"),
+    ),
+    ["#bc0123", "#ffffff", "#ffffff", "#bc0123"],
+  );
+});
+
+test("D-pad base and arrows can be hidden independently without hiding the keys", () => {
+  const layout = createDefaultLayout();
+  layout.dpad = { visible: true, x: 100, y: 100, size: 90 };
+  const panel = renderComponent(
+    <PadStickSettingsPanel
+      layout={layout}
+      updateLayout={(update) => update(layout)}
+    />,
+  );
+  const settings = within(panel.getByRole("group", { name: "dpad" }));
+  for (const option of ["dpadShowBase", "dpadShowArrows"]) {
+    fireEvent.click(settings.getByRole("switch", { name: option }));
+    const view = renderComponent(
+      <GamepadView layout={layout} stickClass="stick" pressedButtons={[]} />,
+    );
+    const pad = view.getByRole("img", { name: "dpad" });
+    assert.equal(pad.querySelectorAll("circle").length, 0);
+    assert.equal(pad.querySelectorAll("[data-direction]").length, 4);
+    assert.equal(
+      pad.querySelectorAll("polygon").length,
+      option === "dpadShowBase" ? 4 : 0,
+    );
+    view.unmount();
+  }
+});
+
+test("light D-pad keys use a shaded rim and a brighter highlight", () => {
+  const layout = createDefaultLayout();
+  layout.dpad = {
+    visible: true,
+    x: 100,
+    y: 100,
+    size: 90,
+    showBase: false,
+    color: "#e9ebf4",
+  };
+  const view = renderComponent(
+    <GamepadView layout={layout} stickClass="stick" pressedButtons={[]} />,
+  );
+  const paths = view
+    .getByRole("img", { name: "dpad" })
+    .querySelectorAll("[data-direction=up] path");
+  assert.equal(
+    paths[0].getAttribute("stroke"),
+    "color-mix(in srgb, #e9ebf4 65%, black)",
+  );
+  assert.equal(
+    paths[1].getAttribute("stroke"),
+    "color-mix(in srgb, #e9ebf4 40%, white)",
+  );
 });

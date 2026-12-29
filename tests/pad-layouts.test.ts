@@ -252,3 +252,20 @@ test("Arkodd PadBox DIY preserves the saved 14-button layout on a purple shell",
   for (const button of pad.buttons.slice(0, 14))
     assert.equal(button.text ?? "", "");
 });
+
+test("controller D-pads match the shell and use the face button press color", () => {
+  for (const [id, shape, base, arrows, color] of [
+    ["playstation-pad", "split", false, true, "#e9ebf4"],
+    ["xbox-pad", "cross", true, false, "#39393c"],
+    ["hori-octa", "disc", true, true, "#37373a"],
+  ] as const) {
+    const layout = readPad(id);
+    const pad = layout.dpad;
+    assert.ok(pad);
+    assert.equal(pad.shape, shape, id);
+    assert.equal(pad.showBase, base, id);
+    assert.equal(pad.showArrows, arrows, id);
+    assert.equal(pad.color, color, id);
+    assert.equal(pad.pressedColor, layout.defaultbuttons.cssPressedColor, id);
+  }
+});

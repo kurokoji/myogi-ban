@@ -319,6 +319,12 @@
     "visible": true,
     "x": 105,
     "y": 155,
-    "size": 90
+    "size": 90,
+    "shape": "disc",
+    "showBase": true,
+    "showArrows": true,
+    "color": "#37373a",
+    "baseColor": "#131315",
+    "pressedColor": "#0078ec"
   }
 }
