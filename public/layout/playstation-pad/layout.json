@@ -29,10 +29,10 @@
     "pressedPosition": {},
     "pressedSize": {},
     "useCss": true,
-    "color": "#333b49",
-    "pressedColor": "#5b8def",
-    "textColor": "#ffffff",
-    "textSize": 16,
+    "color": "#222328",
+    "pressedColor": "#53caff",
+    "textColor": "#f5f6fb",
+    "textSize": 12,
     "bold": true,
     "shape": "circle",
     "transitionSeconds": 0,
@@ -41,201 +41,173 @@
   "buttons": [
     {
       "position": {
-        "x": 440,
-        "y": 193
+        "x": 454,
+        "y": 187
       },
       "size": {
-        "width": 40,
-        "height": 40
+        "width": 37,
+        "height": 37
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "×",
-      "textColor": "#93c5fd"
+      "textSize": 23,
+      "color": "#e9ebf4",
+      "textColor": "#535966",
+      "shape": "circle"
     },
     {
       "position": {
-        "x": 483,
-        "y": 150
+        "x": 495,
+        "y": 146
       },
       "size": {
-        "width": 40,
-        "height": 40
+        "width": 37,
+        "height": 37
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "○",
-      "textColor": "#fca5a5"
+      "textSize": 23,
+      "color": "#e9ebf4",
+      "textColor": "#535966",
+      "shape": "circle"
     },
     {
       "position": {
-        "x": 397,
-        "y": 150
+        "x": 413,
+        "y": 146
       },
       "size": {
-        "width": 40,
-        "height": 40
+        "width": 37,
+        "height": 37
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "□",
-      "textColor": "#f9a8d4"
+      "textSize": 23,
+      "color": "#e9ebf4",
+      "textColor": "#535966",
+      "shape": "circle"
     },
     {
       "position": {
-        "x": 440,
-        "y": 107
+        "x": 454,
+        "y": 105
       },
       "size": {
-        "width": 40,
-        "height": 40
+        "width": 37,
+        "height": 37
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "△",
-      "textColor": "#86efac"
+      "textSize": 23,
+      "color": "#e9ebf4",
+      "textColor": "#535966",
+      "shape": "circle"
     },
     {
       "position": {
-        "x": 135,
-        "y": 70
+        "x": 105,
+        "y": 44
       },
       "size": {
-        "width": 90,
-        "height": 28
+        "width": 78,
+        "height": 21
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "L1",
-      "shape": "pill"
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "rounded"
     },
     {
       "position": {
-        "x": 425,
-        "y": 70
+        "x": 455,
+        "y": 44
       },
       "size": {
-        "width": 90,
-        "height": 28
+        "width": 78,
+        "height": 21
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "R1",
-      "shape": "pill"
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "rounded"
     },
     {
       "position": {
-        "x": 135,
-        "y": 32
+        "x": 105,
+        "y": 17
       },
       "size": {
-        "width": 70,
-        "height": 28
+        "width": 61,
+        "height": 23
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "L2",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
       "shape": "rounded"
     },
     {
       "position": {
-        "x": 425,
-        "y": 32
+        "x": 455,
+        "y": 17
       },
       "size": {
-        "width": 70,
-        "height": 28
+        "width": 61,
+        "height": 23
       },
       "pressedPosition": {},
       "pressedSize": {},
       "text": "R2",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
       "shape": "rounded"
     },
     {
       "position": {
-        "x": 245,
-        "y": 115
+        "x": 148,
+        "y": 87
       },
       "size": {
-        "width": 48,
-        "height": 28
+        "width": 17,
+        "height": 29
       },
       "pressedPosition": {},
       "pressedSize": {},
-      "text": "Share",
-      "shape": "pill",
-      "textSize": 11
+      "text": "⋮",
+      "textSize": 15,
+      "color": "#d3d8e4",
+      "textColor": "#303847",
+      "shape": "pill"
     },
     {
       "position": {
-        "x": 315,
-        "y": 115
+        "x": 412,
+        "y": 87
       },
       "size": {
-        "width": 58,
-        "height": 28
+        "width": 17,
+        "height": 29
       },
       "pressedPosition": {},
       "pressedSize": {},
-      "text": "Options",
-      "shape": "pill",
-      "textSize": 11
-    },
-    {
-      "position": {
-        "x": 112,
-        "y": 118
-      },
-      "size": {
-        "width": 28,
-        "height": 30
-      },
-      "pressedPosition": {},
-      "pressedSize": {},
-      "text": "↑",
-      "shape": "rounded"
-    },
-    {
-      "position": {
-        "x": 112,
-        "y": 182
-      },
-      "size": {
-        "width": 28,
-        "height": 30
-      },
-      "pressedPosition": {},
-      "pressedSize": {},
-      "text": "↓",
-      "shape": "rounded"
-    },
-    {
-      "position": {
-        "x": 80,
-        "y": 150
-      },
-      "size": {
-        "width": 30,
-        "height": 28
-      },
-      "pressedPosition": {},
-      "pressedSize": {},
-      "text": "←",
-      "shape": "rounded"
-    },
-    {
-      "position": {
-        "x": 144,
-        "y": 150
-      },
-      "size": {
-        "width": 30,
-        "height": 28
-      },
-      "pressedPosition": {},
-      "pressedSize": {},
-      "text": "→",
-      "shape": "rounded"
+      "text": "≡",
+      "textSize": 12,
+      "color": "#d3d8e4",
+      "textColor": "#303847",
+      "shape": "pill"
     }
   ],
   "background": {
@@ -244,7 +216,7 @@
     "scale": 1,
     "size": {
       "width": 560,
-      "height": 330
+      "height": 420
     },
     "image": "background.svg",
     "useCss": false,
@@ -266,11 +238,7 @@
       6,
       7,
       8,
-      9,
-      12,
-      13,
-      14,
-      15
+      9
     ],
     "stick": [
       2010100,
@@ -282,33 +250,39 @@
   "padSticks": {
     "left": {
       "visible": true,
-      "size": 80,
-      "baseColor": "#151c28",
-      "capColor": "#526078",
+      "size": 92,
+      "baseColor": "#101114",
+      "capColor": "#292a2e",
       "pressedColor": "#93c5fd",
       "deadzone": 0.1,
       "invertX": false,
       "invertY": false,
       "x": 190,
-      "y": 235,
+      "y": 225,
       "axisX": 0,
       "axisY": 1,
       "button": 10
     },
     "right": {
       "visible": true,
-      "size": 72,
-      "baseColor": "#151c28",
-      "capColor": "#526078",
+      "size": 92,
+      "baseColor": "#101114",
+      "capColor": "#292a2e",
       "pressedColor": "#93c5fd",
       "deadzone": 0.1,
       "invertX": false,
       "invertY": false,
-      "x": 345,
-      "y": 235,
+      "x": 370,
+      "y": 225,
       "axisX": 2,
       "axisY": 3,
       "button": 11
     }
+  },
+  "dpad": {
+    "visible": true,
+    "x": 106,
+    "y": 146,
+    "size": 96
   }
 }

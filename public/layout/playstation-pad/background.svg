@@ -1,39 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330">
-  <title>playstation-pad controller background</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>DualSense</title>
   <defs>
-    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#eaeff6"/>
-      <stop offset="1" stop-color="#9facc0"/>
-    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="22%" r="80%"><stop offset="0%" stop-color="#393c44"/><stop offset="50%" stop-color="#191c23"/><stop offset="100%" stop-color="#0b0d13"/></radialGradient>
+    <linearGradient id="shell" x2="1" y2="0"><stop offset="0%" stop-color="#b5bac9"/><stop offset="25%" stop-color="#e3e6f0"/><stop offset="50%" stop-color="#ffffff"/><stop offset="75%" stop-color="#eff1f8"/><stop offset="100%" stop-color="#c5cad7"/></linearGradient>
+    <linearGradient id="touch" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e6eaf3"/><stop offset="100%" stop-color="#d8dce7"/></linearGradient>
+    <radialGradient id="wing" cx="50%" cy="22%" r="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#f0f2f9"/><stop offset="100%" stop-color="#c1c5d1"/></radialGradient>
+    <linearGradient id="shoulder" x2="0" y2="1"><stop offset="0" stop-color="#575962"/><stop offset="1" stop-color="#121316"/></linearGradient>
   </defs>
-  <!-- Shoulder housings sit behind the live buttons. -->
-  <rect x="95" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
-  <rect x="84" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
-  <rect x="385" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
-  <rect x="374" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
-  <!-- Native cubic curves retain a smooth silhouette at any scale. -->
-  <path d="M 104 78 C 160 67 202 78 230 79 C 266 77 298 77 330 79 C 376 73 423 67 465 84 C 496 96 510 135 522 183 C 534 232 549 291 520 315 C 494 338 449 321 425 295 C 402 269 391 264 363 267 C 330 271 311 244 280 244 C 243 244 223 318 183 319 C 149 317 152 289 127 305 C 99 324 60 337 37 311 C 13 285 33 218 44 173 C 57 119 65 88 104 78 Z" fill="url(#shell)" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="157" y="98" width="228" height="172" rx="58" fill="#252d3b" stroke="#536176"/>
-  <rect x="230" y="81" width="100" height="18" rx="6" fill="#60a5fa"/>
-  <rect x="233" y="44" width="94" height="47" rx="10" fill="#222a38" stroke="#697689"/>
-  <path d="M 241 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 248 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 255 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 262 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 269 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 276 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 283 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 290 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 297 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 304 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 311 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 318 53 V 80" fill="none" stroke="#354052" stroke-width="1" stroke-linejoin="round"/>
-  <!-- The d-pad center aligns with the live buttons. Stick bases are independent components. -->
-  <circle cx="112" cy="150" r="52" fill="#151c28" stroke="#576479" stroke-width="2"/>
-  <rect x="98" y="136" width="28" height="28" rx="5" fill="#333b49"/>
-  <rect x="260" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="269" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="278" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="287" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="296" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <path d="M65 69Q66 41 78 21Q105 6 133 20L147 58Z" fill="url(#shoulder)" stroke="#131417" stroke-width="2"/>
+  <g transform="translate(560 0) scale(-1 1)"><path d="M65 69Q66 41 78 21Q105 6 133 20L147 58Z" fill="url(#shoulder)" stroke="#131417" stroke-width="2"/></g>
+  <path d="M62 69Q280 5 498 69Q559 199 548 331Q540 406 482 410L435 298Q420 276 391 282H169Q140 276 125 298L78 410Q20 406 12 331Q1 199 62 69Z" fill="url(#core)" stroke="#14151a" stroke-width="2"/>
+  <path d="M63 66Q116 50 172 50L181 139Q183 156 165 176C117 223 85 303 57 392Q52 409 38 402C-28 365 6 173 63 66Z" fill="url(#shell)" stroke="#a7acba"/>
+  <path d="M63 67Q121 53 167 53L177 137Q179 154 157 177C107 232 76 320 53 394Q47 407 35 395C-18 352 11 182 63 67Z" fill="url(#wing)"/>
+  <path d="M162 57L182 144Q187 168 213 168" fill="none" stroke="#1967ff" stroke-width="5"/>
+<g transform="translate(560 0) scale(-1 1)"><path d="M63 66Q116 50 172 50L181 139Q183 156 165 176C117 223 85 303 57 392Q52 409 38 402C-28 365 6 173 63 66Z" fill="url(#shell)" stroke="#a7acba"/>
+  <path d="M63 67Q121 53 167 53L177 137Q179 154 157 177C107 232 76 320 53 394Q47 407 35 395C-18 352 11 182 63 67Z" fill="url(#wing)"/>
+  <path d="M162 57L182 144Q187 168 213 168" fill="none" stroke="#1967ff" stroke-width="5"/></g>
+  <path d="M181 47Q280 35 379 47Q398 49 393 70L377 143Q372 161 349 162H211Q188 161 183 143L167 70Q162 49 181 47Z" fill="url(#touch)" stroke="#bfc6d6" stroke-width="2"/>
+  <path d="M172 55Q280 36 388 55" stroke="white" stroke-width="2" fill="none"/>
+  <g stroke="#050609" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10"><path d="M260 181h41M265 190h31"/></g>
+  <path d="M262 168h36" stroke="#b3d6ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M273 227v-24q19 3 19 12q0 8-8 6v-9q0-3-4-4v21zM271 218l-10 4q-6 4 10 5M283 226q11-6 15-3l-15 6" stroke="#080a0f" stroke-width="2" fill="#393c44"/>
+  <rect x="266" y="246" width="28" height="6" rx="3" fill="#41444c" stroke="#08090d"/>
+  <circle cx="280" cy="264" r="3" fill="#06070a"/>
 </svg>

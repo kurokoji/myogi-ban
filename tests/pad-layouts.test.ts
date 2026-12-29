@@ -70,13 +70,25 @@ function assertPad(id: string, labels: string[]) {
   assert.equal(layout.showstick, false);
   assert.equal(layout.padSticks?.left.visible, true);
   assert.equal(layout.padSticks?.right.visible, id !== "hori-octa");
+  assert.ok(layout.dpad?.visible);
+  assert.ok(layout.padSticks);
+  const { left, right } = layout.padSticks;
+  const pad = layout.dpad;
+  assert.ok(Number(layout.background.h) >= 400);
+  assert.ok(
+    Math.hypot(pad.x - left.x, pad.y - left.y) >= (pad.size + left.size) / 2,
+  );
+  if (id === "xbox-pad") {
+    assert.ok(left.y < pad.y && left.x < pad.x);
+    assert.ok(Math.abs(right.y - pad.y) < 12);
+  } else {
+    assert.ok(pad.y < left.y && pad.x < left.x);
+  }
   const mappings = layout.buttonMappings ?? [];
   const stickMappings = layout.stickMappings ?? [];
   assert.deepEqual(
     mappings.slice(0, labels.length),
-    id === "hori-octa"
-      ? Array.from({ length: 16 }, (_, i) => i)
-      : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15],
+    Array.from({ length: labels.length }, (_, i) => i),
   );
   const snapshot = (pressed: number[], axes = [0, 0, 0, 0]) =>
     snapshotFromInputFrame(
@@ -100,13 +112,18 @@ function assertPad(id: string, labels: string[]) {
         { length: labels.length },
         (_, index) => mappings[index] === input,
       ),
-      `${id}: standard input ${input} must light only ${labels[input]}`,
+      `${id}: standard input ${input} must not light unrelated buttons`,
     );
   }
-  assert.deepEqual(
-    snapshot([0, 7, 12, 15]).inputs,
-    id === "hori-octa" ? [0, 7, 12, 15] : [0, 7, 10, 13],
-  );
+  assert.deepEqual(snapshot([0, 7, 12, 15]).inputs, [0, 7]);
+  assert.deepEqual(snapshot([12, 15]).dpad, [true, false, false, true]);
+  assert.deepEqual(snapshot([13, 14]).dpad, [false, true, true, false]);
+  assert.deepEqual(snapshot([], [1, -1, 0, 0]).dpad, [
+    false,
+    false,
+    false,
+    false,
+  ]);
   assert.equal(snapshot([12, 15]).stickClass, "stick");
   assert.equal(
     snapshot([], [1, -1, 0, 0]).stickClass,
@@ -140,12 +157,8 @@ test("Xbox pad template maps its labeled controls and separates d-pad from analo
     "RB",
     "LT",
     "RT",
-    "View",
-    "Menu",
-    "↑",
-    "↓",
-    "←",
-    "→",
+    "⧉",
+    "☰",
   ]);
   assert.equal(Number(layout.buttons[0].y) > Number(layout.buttons[3].y), true);
   assert.equal(Number(layout.buttons[2].x) < Number(layout.buttons[1].x), true);
@@ -161,12 +174,8 @@ test("PS4/5 pad template uses PlayStation labels and symmetric stick positions",
     "R1",
     "L2",
     "R2",
-    "Share",
-    "Options",
-    "↑",
-    "↓",
-    "←",
-    "→",
+    "⋮",
+    "≡",
   ]);
   assert.equal(layout.padSticks?.left.y, layout.padSticks?.right.y);
   assert.equal(Number(layout.buttons[2].x) < Number(layout.buttons[1].x), true);
@@ -174,29 +183,28 @@ test("PS4/5 pad template uses PlayStation labels and symmetric stick positions",
 
 test("HORI OCTA pad template places six face buttons in two rows with shoulders above", () => {
   const layout = assertPad("hori-octa", [
-    "A / ×",
-    "B / ○",
-    "X / □",
-    "Y / △",
-    "LB / L1",
-    "RB / R1",
-    "LT / L2",
-    "RT / R2",
-    "View",
-    "Menu",
-    "LS / L3",
-    "RS / R3",
-    "↑",
-    "↓",
-    "←",
-    "→",
+    "×",
+    "○",
+    "□",
+    "△",
+    "L1",
+    "R1",
+    "L2",
+    "R2",
+    "⋮",
+    "≡",
+    "L3",
+    "R3",
   ]);
   const top = [2, 3, 5].map((i) => layout.buttons[i]);
   const bottom = [0, 1, 7].map((i) => layout.buttons[i]);
   for (let column = 0; column < 3; column++) {
-    assert.equal(top[column].x, bottom[column].x);
-    assert.equal(top[column].y, top[0].y);
-    assert.equal(bottom[column].y, bottom[0].y);
+    assert.ok(Number(top[column].x) < Number(bottom[column].x));
+    if (column > 0)
+      for (const row of [top, bottom]) {
+        assert.ok(Number(row[column].y) < Number(row[column - 1].y));
+        assert.ok(Number(row[column].x) > Number(row[column - 1].x));
+      }
     assert.equal(Number(top[column].y) < Number(bottom[column].y), true);
   }
   for (const index of [4, 6, 10, 11]) {

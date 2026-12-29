@@ -1,37 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330">
-  <title>hori-octa controller background</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420">
+  <title>Fighting Commander OCTA</title>
   <defs>
-    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#353945"/>
-      <stop offset="1" stop-color="#161820"/>
-    </linearGradient>
+    <radialGradient id="shell" cx="50%" cy="22%" r="80%"><stop offset="0%" stop-color="#48484b"/><stop offset="50%" stop-color="#39393b"/><stop offset="100%" stop-color="#272729"/></radialGradient>
+    <linearGradient id="grip" x2="1" y2="0"><stop offset="0%" stop-color="#57575a"/><stop offset="50%" stop-color="#38383a"/><stop offset="100%" stop-color="#242425"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop offset="0%" stop-color="#717174"/><stop offset="50%" stop-color="#444446"/><stop offset="100%" stop-color="#353538"/></linearGradient>
+    <linearGradient id="shoulder" x2="0" y2="1"><stop offset="0" stop-color="#575962"/><stop offset="1" stop-color="#121316"/></linearGradient>
   </defs>
-  <!-- Shoulder housings sit behind the live buttons. -->
-  <rect x="95" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
-  <rect x="84" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
-  <rect x="385" y="12" width="80" height="45" rx="15" fill="#171c25" stroke="#667085"/>
-  <rect x="374" y="48" width="102" height="49" rx="19" fill="#252d3b" stroke="#667085"/>
-  <!-- Native cubic curves retain a smooth silhouette at any scale. -->
-  <path d="M 101 79 C 160 70 218 87 280 85 C 350 82 420 67 470 82 C 514 96 529 135 532 183 C 535 226 546 290 519 311 C 493 331 458 315 430 291 C 410 273 399 263 370 268 C 310 279 251 279 195 269 C 166 264 154 289 126 310 C 102 329 60 330 37 306 C 15 281 31 219 39 176 C 49 121 60 86 101 79 Z" fill="url(#shell)" stroke="#656879" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M 70 207 L 87 290" fill="none" stroke="#596172" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 65 253 L 78 250" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 65 262 L 78 259" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 65 271 L 78 268" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 65 280 L 78 277" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 65 289 L 78 286" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 490 207 L 473 290" fill="none" stroke="#596172" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 485 253 L 498 250" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 485 262 L 498 259" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 485 271 L 498 268" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 485 280 L 498 277" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M 485 289 L 498 286" fill="none" stroke="#414857" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="259" y="96" width="42" height="4" rx="2" fill="#c4b5fd"/>
-  <!-- The d-pad center aligns with the live buttons. Stick bases are independent components. -->
-  <circle cx="180" cy="230" r="52" fill="#151c28" stroke="#576479" stroke-width="2"/>
-  <rect x="166" y="216" width="28" height="28" rx="5" fill="#333b49"/>
-  <rect x="260" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="269" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="278" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="287" y="168" width="3" height="14" rx="1" fill="#141a25"/>
-  <rect x="296" y="168" width="3" height="14" rx="1" fill="#141a25"/>
+  <path d="M54 79Q78 52 89 22Q121 8 158 20L174 50Q107 50 54 79Z" fill="url(#shoulder)" stroke="#131417" stroke-width="2"/>
+  <g transform="translate(560 0) scale(-1 1)"><path d="M54 79Q78 52 89 22Q121 8 158 20L174 50Q107 50 54 79Z" fill="url(#shoulder)" stroke="#131417" stroke-width="2"/></g>
+  <path d="M266 46L271 4H289L294 46Z" fill="#161618"/>
+  <path d="M272 9h16M271 17h18M270 25h20M269 33h22" stroke="#39393c" stroke-width="4"/>
+  <path d="M34 100Q46 54 151 46H409Q514 54 526 100C568 210 577 411 505 411C440 411 452 294 407 282Q387 276 361 276H199Q173 276 153 282C108 294 120 411 55 411C-17 411-8 210 34 100Z" fill="url(#shell)" stroke="#19191a" stroke-width="3"/>
+  <path d="M34 101Q48 64 103 56C31 101 12 358 55 409C-11 413-10 223 34 101Z" fill="url(#grip)" opacity=".6"/>
+  <path d="M54 410C116 408 102 296 152 280Q165 273 221 274" stroke="#5c5c5e" stroke-opacity=".5" stroke-width="3" fill="none"/>
+<g transform="translate(560 0) scale(-1 1)"><path d="M34 101Q48 64 103 56C31 101 12 358 55 409C-11 413-10 223 34 101Z" fill="url(#grip)" opacity=".6"/>
+  <path d="M54 410C116 408 102 296 152 280Q165 273 221 274" stroke="#5c5c5e" stroke-opacity=".5" stroke-width="3" fill="none"/></g>
+  <path d="M65 190A53 53 0 0 1 142 115L218 179A53 53 0 0 1 149 259Z" fill="#303033" stroke="#242427" stroke-width="2"/>
+  <path d="M65 115Q99 80 142 115L218 179" stroke="#656568" stroke-width="3" fill="none"/>
+  <rect x="187" y="45" width="186" height="110" rx="8" fill="url(#panel)" stroke="#121214" stroke-width="3"/>
+  <path d="M194 52H366" stroke="#969699" stroke-width="2"/>
+  <path d="M196 71h169M196 76h169M196 81h169M196 86h169M196 91h169M196 96h169M196 101h169M196 106h169M196 111h169M196 116h169M196 121h169M196 126h169M196 131h169M196 136h169M196 141h169" stroke="#1d1d1e" stroke-opacity=".48" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 5"/>
+  <text x="131" y="89" fill="#f8f8f8" font-family="Arial" font-size="13" font-weight="900" text-anchor="middle">HORI</text>
+  <circle cx="280" cy="189" r="18" fill="#404043" stroke="#121213" stroke-width="3"/>
+  <path d="M249 220h63" stroke="#aaa" stroke-width="5" stroke-dasharray=".1 31" stroke-linecap="round"/>
+  <rect x="232" y="233" width="35" height="22" rx="10" fill="#101011"/><rect x="237" y="237" width="25" height="13" rx="6" fill="#49494b"/>
+<g transform="translate(560 0) scale(-1 1)"><rect x="232" y="233" width="35" height="22" rx="10" fill="#101011"/><rect x="237" y="237" width="25" height="13" rx="6" fill="#49494b"/></g>
 </svg>
