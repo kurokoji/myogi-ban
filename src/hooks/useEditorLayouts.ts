@@ -234,7 +234,11 @@ export function useEditorLayouts(options: UseEditorLayoutsOptions) {
       id,
     );
     try {
-      await api.saveLayout(id, data, overwrite);
+      // The URL identifies the destination. The repository uses the payload
+      // id to find the original assets before writing the destination id.
+      const payload =
+        !overwrite && layout.id ? { ...data, id: layout.id } : data;
+      await api.saveLayout(id, payload, overwrite);
       await refreshLayouts();
       restoreLayout(data);
       setLayoutName(name);

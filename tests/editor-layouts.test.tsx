@@ -8,6 +8,11 @@ import { useEditorLayouts } from "../src/hooks/useEditorLayouts";
 import { isGeneratedLayoutId } from "../src/layout-id";
 import { createDefaultLayout } from "../src/layout";
 
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { LayoutRepository } from "../src/layout-repository";
+
 const baseMessages = {
   saved: "saved",
   defaultSaved: "default saved",
@@ -458,4 +463,69 @@ test("a failed rename reports the generic operation-failed message", async () =>
   assert.equal(renamed, false);
   assert.equal(result.current.status?.kind, "error");
   assert.equal(result.current.status?.message, "failed");
+});
+
+test("Save As keeps each controller's own background.svg across copies and overwrites", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "myogi-save-as-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const builtinLayoutDir = join(process.cwd(), "public/layout");
+  const repository = new LayoutRepository({
+    builtinLayoutDir,
+    userLayoutDir: root,
+    defaultLayoutFile: join(root, "default.json"),
+  });
+  const api = {
+    getDefaultLayout: async () => ({}),
+    getLayouts: async () => [],
+    saveLayout: async (id, data) => repository.save(id, data),
+  } as ApiClient;
+  const ignore = () => {};
+  for (const id of [
+    "arkodd-padbox-diy",
+    "hori-octa",
+    "playstation-pad",
+    "xbox-pad",
+  ]) {
+    const original = repository.read(id, true);
+    const expected = readFileSync(
+      join(builtinLayoutDir, id, "background.svg"),
+      "utf8",
+    );
+    let current = original;
+    const restoreLayout = (next: typeof original) => {
+      current = next;
+    };
+    const view = renderHook(() =>
+      useEditorLayouts({
+        api,
+        layout: current,
+        buttonMappings: original.buttonMappings ?? [],
+        stickMappings: original.stickMappings ?? [],
+        setButtonMappings: ignore,
+        setStickMappings: ignore,
+        setSelection: ignore,
+        restoreLayout,
+        clearLayoutHistory: ignore,
+        updateLayout: ignore,
+        messages: baseMessages,
+      }),
+    );
+    for (const name of ["copy", "second copy"]) {
+      const before = current.id;
+      await act(async () => {
+        await view.result.current.saveLayoutAs(name);
+      });
+      const savedId = current.id;
+      assert.ok(savedId && savedId !== before);
+      assert.equal(repository.read(savedId).id, savedId);
+      view.rerender();
+      await act(async () => view.result.current.saveLayout());
+      assert.equal(
+        readFileSync(join(root, savedId, "background.svg"), "utf8"),
+        expected,
+        id,
+      );
+    }
+    view.unmount();
+  }
 });
