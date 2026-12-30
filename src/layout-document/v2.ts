@@ -1,4 +1,5 @@
 import { MAX_VISIBLE_BUTTONS } from "../app-constants";
+import { isButtonIcon } from "../button-icons";
 import { createDefaultButtonLayout, ensureLayoutDefaults } from "../layout";
 import type {
   BackgroundConfig,
@@ -27,6 +28,7 @@ interface ButtonDocument {
   releasedImage?: string;
   pressedImage?: string;
   rotation?: number;
+  analogTrigger?: boolean;
   useCss?: boolean;
   color?: string;
   pressedColor?: string;
@@ -36,6 +38,7 @@ interface ButtonDocument {
   transitionSeconds?: number;
   easing?: string;
   shape?: ButtonShape;
+  icon?: ButtonLayout["icon"];
   text?: string;
   textColor?: string;
   textSize?: number;
@@ -114,6 +117,7 @@ function validSize(value: unknown): boolean {
 function validButton(value: unknown): boolean {
   if (!record(value)) return false;
   return (
+    (value.icon === undefined || isButtonIcon(value.icon)) &&
     validPoint(value.position) &&
     validSize(value.size) &&
     validPoint(value.pressedPosition) &&
@@ -133,13 +137,16 @@ function validButton(value: unknown): boolean {
     ["rotation", "transitionSeconds", "textSize", "textRotation"].every((key) =>
       hasOptionalType(value, key, "number"),
     ) &&
+    hasOptionalType(value, "analogTrigger", "boolean") &&
     hasOptionalType(value, "useCss", "boolean") &&
     hasOptionalType(value, "borderMatchesColor", "boolean") &&
     hasOptionalType(value, "bold", "boolean") &&
     hasOptionalType(value, "italic", "boolean") &&
     hasOptionalType(value, "outline", "boolean") &&
     (value.shape === undefined ||
-      ["circle", "pill", "rounded", "square"].includes(String(value.shape)))
+      ["circle", "pill", "rounded", "square", "trigger"].includes(
+        String(value.shape),
+      ))
   );
 }
 
@@ -203,6 +210,9 @@ function buttonDocument(button: ButtonLayout): ButtonDocument {
     releasedImage: button.img || undefined,
     pressedImage: button.imgp || undefined,
     rotation: numeric(button.rotation),
+    ...(button.analogTrigger !== undefined
+      ? { analogTrigger: button.analogTrigger }
+      : {}),
     useCss: button.useCss,
     color: button.cssColor,
     pressedColor: button.cssPressedColor,
@@ -212,6 +222,7 @@ function buttonDocument(button: ButtonLayout): ButtonDocument {
     transitionSeconds: numeric(button.cssTransition),
     easing: button.cssEasing,
     shape: button.cssShape,
+    ...(button.icon ? { icon: button.icon } : {}),
     text: button.text || undefined,
     textColor: button.cssTextColor,
     textSize: numeric(button.cssTextSize),
@@ -316,6 +327,9 @@ function runtimeButton(button: ButtonDocument): ButtonLayout {
     imgp: button.pressedImage || "",
     rotation:
       button.rotation === undefined ? undefined : String(button.rotation),
+    ...(button.analogTrigger !== undefined
+      ? { analogTrigger: button.analogTrigger }
+      : {}),
     useCss: button.useCss,
     cssColor: button.color,
     cssPressedColor: button.pressedColor,
@@ -328,6 +342,7 @@ function runtimeButton(button: ButtonDocument): ButtonLayout {
         : String(button.transitionSeconds),
     cssEasing: button.easing,
     cssShape: button.shape,
+    ...(button.icon ? { icon: button.icon } : {}),
     text: button.text,
     cssTextColor: button.textColor,
     cssTextSize:

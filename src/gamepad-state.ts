@@ -10,7 +10,26 @@ import { readPadStickStates } from "./pad-sticks";
 import type { PadStickStates } from "./types";
 import { type GamepadState, type Layout, STICK_NAMES } from "./types";
 
+function triggerLevels(
+  layout: Layout,
+  mappings: ButtonMapping[],
+  read: (input: number) => number | undefined,
+) {
+  let levels: GamepadState["triggerLevels"];
+  for (let i = 0; i < layout.totalbuttonshow; i++) {
+    const input = mappings[i];
+    if (!layout.buttons[i]?.analogTrigger || (input !== 6 && input !== 7))
+      continue;
+    const value = read(input);
+    if (value === undefined || !Number.isFinite(value)) continue;
+    levels ??= {};
+    levels[i] = Math.max(0, Math.min(1, value));
+  }
+  return levels ? { triggerLevels: levels } : {};
+}
+
 export interface GamepadSnapshot {
+  triggerLevels?: GamepadState["triggerLevels"];
   dpad?: boolean[];
   padSticks?: PadStickStates;
   stickClass: string;
@@ -25,6 +44,11 @@ export function areGamepadStatesEqual(
   next: GamepadState,
 ): boolean {
   return (
+    Object.keys(previous.triggerLevels ?? {}).length ===
+      Object.keys(next.triggerLevels ?? {}).length &&
+    Object.entries(previous.triggerLevels ?? {}).every(
+      ([index, value]) => next.triggerLevels?.[Number(index)] === value,
+    ) &&
     previous.dpad?.join() === next.dpad?.join() &&
     previous.stick === next.stick &&
     previous.connected === next.connected &&
@@ -86,6 +110,7 @@ export function snapshotFromInputFrame(
   );
 
   return {
+    ...triggerLevels(layout, buttonMappings, (i) => frame.triggers?.[i - 6]),
     ...readDpad(layout, isPressed),
     stickClass,
     stickStatus,
@@ -143,6 +168,7 @@ export function readGamepadSnapshot(
     stickStatus,
     pressedButtons,
     inputs,
+    ...triggerLevels(layout, buttonMappings, (i) => gamepad.buttons[i]?.value),
     ...readDpad(layout, (i) => gamepadManager.isButtonPressed(i, gamepad)),
     statusChanged,
     ...(layout.padSticks

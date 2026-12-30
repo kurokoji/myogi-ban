@@ -1,4 +1,5 @@
-export type ButtonShape = "circle" | "pill" | "rounded" | "square";
+import type { ButtonIconName } from "./button-icons";
+export type ButtonShape = "circle" | "pill" | "rounded" | "square" | "trigger";
 
 export interface ButtonLayout {
   x: string;
@@ -12,6 +13,7 @@ export interface ButtonLayout {
   hp: string;
   imgp: string;
   rotation?: string;
+  analogTrigger?: boolean;
   useCss?: boolean;
   cssColor?: string;
   cssPressedColor?: string;
@@ -21,6 +23,7 @@ export interface ButtonLayout {
   cssTransition?: string;
   cssEasing?: string;
   cssShape?: ButtonShape;
+  icon?: ButtonIconName;
   text?: string;
   cssTextColor?: string;
   cssTextSize?: string;
@@ -62,6 +65,7 @@ export interface PadStickLayout {
   y: number;
   size: number;
   baseColor: string;
+  capStyle?: "rubber";
   capColor: string;
   pressedColor: string;
   axisX: number;
@@ -119,6 +123,7 @@ export interface Layout {
 }
 
 export interface GamepadState {
+  triggerLevels?: Record<number, number>;
   dpad?: boolean[];
   padSticks?: PadStickStates;
   stick: string;

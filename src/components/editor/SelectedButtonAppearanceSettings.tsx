@@ -62,6 +62,18 @@ export function SelectedButtonAppearanceSettings({
       </Group>
       {appearance.useCss && (
         <>
+          <LabeledSwitch
+            className="selected-button-appearance-control"
+            label={t("analogTrigger")}
+            description={t("analogTriggerHint")}
+            checked={button?.analogTrigger ?? false}
+            onChange={(event) => {
+              const enabled = event.target.checked;
+              updateSelectedButtons((next) => {
+                next.buttons[index].analogTrigger = enabled;
+              });
+            }}
+          />
           <div className="control row selected-button-appearance-control">
             <ColorInput
               label={t("colorNormal")}
@@ -158,6 +170,7 @@ export function SelectedButtonAppearanceSettings({
                 { value: "", label: inherited },
                 { value: "circle", label: t("shapeCircle") },
                 { value: "pill", label: t("shapePill") },
+                { value: "trigger", label: t("shapeTrigger") },
                 { value: "rounded", label: t("shapeRounded") },
                 { value: "square", label: t("shapeSquare") },
               ]}

@@ -88,6 +88,46 @@ body {
     inset 0 0 0 3px #0003;
 }
 
+.pad-stick[data-cap-style="rubber"] {
+  border-color: #16171b;
+  background: radial-gradient(
+    circle at 50% 64%,
+    #505158,
+    var(--pad-stick-base) 57%,
+    #030406 69%
+  );
+  box-shadow:
+    inset 0 4px 7px #000,
+    0 1px 1px #ffffff45,
+    0 -2px 2px #0009;
+}
+
+[data-cap-style="rubber"] .pad-stick-cap {
+  width: 74%;
+  height: 74%;
+  border: 1px solid #101114;
+  background:
+    radial-gradient(
+      circle,
+      transparent 44%,
+      #0006 48%,
+      #ffffff12 55%,
+      transparent 60%,
+      #0009 71%
+    ),
+    radial-gradient(
+      circle closest-side,
+      var(--pad-stick-cap) 49%,
+      transparent 68%
+    ),
+    repeating-conic-gradient(#fff1 0deg 1deg, #0002 1deg 3deg),
+    linear-gradient(#ffffff42, transparent 48%, #0004), var(--pad-stick-cap);
+  box-shadow:
+    inset 0 2px 2px #fff3,
+    inset 0 -3px 3px #0009,
+    0 5px 6px #000c;
+}
+
 .pad-stick-pressed .pad-stick-cap {
   box-shadow:
     0 0 8px var(--pad-stick-cap),
@@ -170,7 +210,9 @@ body {
     var(--button-color, #cccccc) 70%,
     color-mix(in srgb, var(--button-color, #cccccc) 85%, black) 100%
   );
-  border: 3px solid var(--button-border-color, var(--button-color, #cccccc));
+  --button-border-width: 3px;
+  border: var(--button-border-width) solid
+    var(--button-border-color, var(--button-color, #cccccc));
   box-shadow:
     inset 0 0 0 2px color-mix(in srgb, var(--button-color, #cccccc) 40%, black),
     inset 0 2px 4px rgba(255, 255, 255, 0.5),
@@ -193,6 +235,28 @@ body {
     0 1px 3px rgba(0, 0, 0, 0.4);
   transform: translate(-50%, -50%) translateY(2px)
     rotate(var(--button-rotation, 0deg));
+}
+
+/* Clip the entire pressed face, including its border, to the trigger travel. */
+.button-css.trigger-fill {
+  position: absolute;
+  inset: calc(-1 * var(--button-border-width));
+  clip-path: inset(calc(100% - var(--trigger-fill)) 0 0);
+  transform: none;
+  transition: none;
+  pointer-events: none;
+}
+
+.gamepad-button-icon {
+  display: flex;
+  flex: none;
+  color: var(--button-text-color, white);
+  font-size: var(--button-text-size, 14px);
+  transform: rotate(var(--button-text-rotation, 0deg));
+  pointer-events: none;
+}
+.button-pressed .gamepad-button-icon {
+  filter: drop-shadow(0 0 3px currentColor);
 }
 
 .gamepad-button-label {

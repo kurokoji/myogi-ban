@@ -35,6 +35,7 @@ export function isPadSticks(value: unknown): value is PadSticks {
       ["visible", "invertX", "invertY"].every(
         (key) => typeof stick[key] === "boolean",
       ) &&
+      (stick.capStyle === undefined || stick.capStyle === "rubber") &&
       ["baseColor", "capColor", "pressedColor"].every(
         (key) => typeof stick[key] === "string",
       ) &&

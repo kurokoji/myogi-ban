@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="124" viewBox="164 40 232 124">
+  <title>Touchpad</title>
+  <defs>
+    <linearGradient id="touch" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e6eaf3"/><stop offset="100%" stop-color="#d8dce7"/></linearGradient>
+  </defs>
+  <path d="M181 47Q280 35 379 47Q398 49 393 70L377 143Q372 161 349 162H211Q188 161 183 143L167 70Q162 49 181 47Z" fill="url(#touch)" stroke="#bfc6d6" stroke-width="2"/>
+  <path d="M172 55Q280 36 388 55" stroke="white" stroke-width="2" fill="none"/>
+</svg>

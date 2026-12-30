@@ -116,6 +116,7 @@ export function useEditorGamepad(options: UseEditorGamepadOptions) {
           setSnapshot(nextSnapshot);
 
           const state: GamepadState = {
+            triggerLevels: nextSnapshot.triggerLevels,
             ...(nextSnapshot.dpad ? { dpad: nextSnapshot.dpad } : {}),
             ...(nextSnapshot.padSticks
               ? { padSticks: nextSnapshot.padSticks }

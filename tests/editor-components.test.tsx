@@ -2415,14 +2415,15 @@ function renderSelectedButtonSettings(
   updateSelectedButtons: ComponentProps<
     typeof ButtonSettingsPanel
   >["updateSelectedButtons"] = () => {},
+  indexes = [0],
 ) {
   const view = renderComponent(
     <ButtonSettingsPanel
       layout={layout}
       assigningTarget={null}
       assignmentName=""
-      selectedButtonIndex={0}
-      selectedButtonIndexes={[0]}
+      selectedButtonIndex={indexes[0]}
+      selectedButtonIndexes={indexes}
       updateLayout={() => {}}
       updateSelectedButtons={updateSelectedButtons}
       onSelectedButtonChange={() => {}}
@@ -3163,4 +3164,112 @@ test("confirmation modal confirms or cancels the pending action", () => {
 
   fireEvent.click(view.getByRole("button", { name: "cancel" }));
   assert.deepEqual(cancels, [1]);
+});
+
+test("selected buttons can toggle analog trigger fill on and off across saves", async () => {
+  const { updateSelectedButtonSettings } = await import(
+    "../src/editor-helpers"
+  );
+  const { serializeLayoutDocument, deserializeLayoutDocument } = await import(
+    "../src/layout-document"
+  );
+  const { readFileSync } = await import("node:fs");
+  let layout = deserializeLayoutDocument(
+    JSON.parse(readFileSync("public/layout/xbox-pad/layout.json", "utf8")),
+  );
+  for (const enabled of [false, true]) {
+    const { view, selectedSettings } = renderSelectedButtonSettings(
+      layout,
+      (update) => updateSelectedButtonSettings(layout, [6, 7], update),
+      [6, 7],
+    );
+    const toggle = within(selectedSettings).getByRole("switch", {
+      name: /analogTrigger/,
+    }) as HTMLInputElement;
+    assert.equal(toggle.checked, !enabled);
+    fireEvent.click(toggle);
+    view.unmount();
+    layout = deserializeLayoutDocument(serializeLayoutDocument(layout));
+    assert.equal(layout.buttons[6].analogTrigger, enabled);
+    assert.equal(layout.buttons[7].analogTrigger, enabled);
+    assert.equal(layout.buttons[5].analogTrigger, undefined);
+  }
+});
+
+test("trigger shape is selectable at both scopes and keeps its curved top after saving", async () => {
+  const { serializeLayoutDocument, deserializeLayoutDocument } = await import(
+    "../src/layout-document"
+  );
+  const layout = createDefaultLayout();
+  layout.buttons[0].useCss = true;
+  const { view, selectedSettings } = renderSelectedButtonSettings(
+    layout,
+    (update) => update(layout),
+  );
+  const shape = within(selectedSettings).getByRole("combobox", {
+    name: "buttonShape",
+  });
+  assert.ok(within(shape).getByRole("option", { name: "shapeTrigger" }));
+  fireEvent.change(shape, { target: { value: "trigger" } });
+  fireEvent.click(view.getByRole("tab", { name: "defaultButtonSettings" }));
+  assert.ok(view.getByRole("option", { name: "shapeTrigger" }));
+  view.unmount();
+  const saved = deserializeLayoutDocument(serializeLayoutDocument(layout));
+  assert.equal(saved.buttons[0].cssShape, "trigger");
+  const preview = renderComponent(
+    <GamepadView layout={saved} pressedButtons={[]} stickClass="stick" />,
+  );
+  assert.equal(
+    preview.container
+      .querySelector<HTMLElement>("#button0")
+      ?.style.getPropertyValue("--button-radius"),
+    "50% 50% 12% 12% / 70% 70% 15% 15%",
+  );
+});
+
+test("the icon picker applies an icon to selected buttons and restores each text label", async () => {
+  const { updateSelectedButtonSettings } = await import(
+    "../src/editor-helpers"
+  );
+  const layout = createDefaultLayout();
+  layout.buttons[0].text = "P1";
+  layout.buttons[1].text = "P2";
+  const open = () =>
+    renderSelectedButtonSettings(
+      layout,
+      (update) => updateSelectedButtonSettings(layout, [0, 1], update),
+      [0, 1],
+    );
+  let panel = open();
+  fireEvent.click(
+    within(panel.selectedSettings).getByRole("button", { name: "buttonIcon" }),
+  );
+  panel.view.unmount();
+  panel = open();
+  const settings = within(panel.selectedSettings);
+  assert.equal(
+    settings.queryByRole("textbox", { name: "buttonText" }) === null,
+    true,
+  );
+  assert.equal(
+    settings.queryByRole("switch", { name: "textItalic" }) === null,
+    true,
+  );
+  fireEvent.click(settings.getByRole("button", { name: "iconSquare" }));
+  panel.view.unmount();
+  assert.deepEqual(
+    layout.buttons.slice(0, 3).map((b) => b.icon),
+    ["square", "square", undefined],
+  );
+  panel = open();
+  fireEvent.click(
+    within(panel.selectedSettings).getByRole("button", { name: "buttonText" }),
+  );
+  assert.deepEqual(
+    layout.buttons.slice(0, 2).map((b) => [b.text, b.icon]),
+    [
+      ["P1", undefined],
+      ["P2", undefined],
+    ],
+  );
 });

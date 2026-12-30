@@ -1,7 +1,7 @@
 {
   "formatVersion": 3,
   "id": "playstation-pad",
-  "name": "PS4 / PS5 Pad",
+  "name": "PS5 Pad (DualSense)",
   "stick": {
     "visible": false,
     "position": {
@@ -54,7 +54,8 @@
       "textSize": 23,
       "color": "#e9ebf4",
       "textColor": "#535966",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "cross"
     },
     {
       "position": {
@@ -71,7 +72,8 @@
       "textSize": 23,
       "color": "#e9ebf4",
       "textColor": "#535966",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "circle"
     },
     {
       "position": {
@@ -88,7 +90,8 @@
       "textSize": 23,
       "color": "#e9ebf4",
       "textColor": "#535966",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "square"
     },
     {
       "position": {
@@ -105,7 +108,8 @@
       "textSize": 23,
       "color": "#e9ebf4",
       "textColor": "#535966",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "triangle"
     },
     {
       "position": {
@@ -144,11 +148,11 @@
     {
       "position": {
         "x": 105,
-        "y": 17
+        "y": 15
       },
       "size": {
         "width": 61,
-        "height": 23
+        "height": 29
       },
       "pressedPosition": {},
       "pressedSize": {},
@@ -156,16 +160,17 @@
       "textSize": 12,
       "color": "#222328",
       "textColor": "#eff2f8",
-      "shape": "rounded"
+      "shape": "trigger",
+      "analogTrigger": true
     },
     {
       "position": {
         "x": 455,
-        "y": 17
+        "y": 15
       },
       "size": {
         "width": 61,
-        "height": 23
+        "height": 29
       },
       "pressedPosition": {},
       "pressedSize": {},
@@ -173,7 +178,8 @@
       "textSize": 12,
       "color": "#222328",
       "textColor": "#eff2f8",
-      "shape": "rounded"
+      "shape": "trigger",
+      "analogTrigger": true
     },
     {
       "position": {
@@ -187,10 +193,11 @@
       "pressedPosition": {},
       "pressedSize": {},
       "text": "⋮",
-      "textSize": 15,
+      "textSize": 12,
       "color": "#d3d8e4",
       "textColor": "#303847",
-      "shape": "pill"
+      "shape": "pill",
+      "icon": "create"
     },
     {
       "position": {
@@ -207,7 +214,23 @@
       "textSize": 12,
       "color": "#d3d8e4",
       "textColor": "#303847",
-      "shape": "pill"
+      "shape": "pill",
+      "icon": "options"
+    },
+    {
+      "position": {
+        "x": 280,
+        "y": 102
+      },
+      "size": {
+        "width": 232,
+        "height": 124
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "useCss": false,
+      "releasedImage": "touchpad.svg",
+      "pressedImage": "touchpad-pressed.svg"
     }
   ],
   "background": {
@@ -238,7 +261,8 @@
       6,
       7,
       8,
-      9
+      9,
+      17
     ],
     "stick": [
       2010100,
@@ -252,6 +276,7 @@
       "visible": true,
       "size": 92,
       "baseColor": "#101114",
+      "capStyle": "rubber",
       "capColor": "#292a2e",
       "pressedColor": "#93c5fd",
       "deadzone": 0.1,
@@ -267,6 +292,7 @@
       "visible": true,
       "size": 92,
       "baseColor": "#101114",
+      "capStyle": "rubber",
       "capColor": "#292a2e",
       "pressedColor": "#93c5fd",
       "deadzone": 0.1,

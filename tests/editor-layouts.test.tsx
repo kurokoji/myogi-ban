@@ -484,6 +484,7 @@ test("Save As keeps each controller's own background.svg across copies and overw
     "arkodd-padbox-diy",
     "hori-octa",
     "playstation-pad",
+    "dualshock-4",
     "xbox-pad",
   ]) {
     const original = repository.read(id, true);

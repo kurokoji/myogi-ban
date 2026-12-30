@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380">
+  <title>DUALSHOCK 4</title>
+  <defs>
+    <linearGradient id="body" x2="0" y2="1"><stop offset="0.00" stop-color="#55555d"/><stop offset="0.33" stop-color="#25262c"/><stop offset="0.67" stop-color="#191a20"/><stop offset="1.00" stop-color="#0b0c10"/></linearGradient>
+    <linearGradient id="rim" x2="0" y2="1"><stop offset="0.00" stop-color="#494a51"/><stop offset="0.33" stop-color="#303138"/><stop offset="0.67" stop-color="#18191e"/><stop offset="1.00" stop-color="#26272d"/></linearGradient>
+    <radialGradient id="well" cx="42%" cy="25%" r="78%"><stop offset="0.00" stop-color="#37383e"/><stop offset="0.50" stop-color="#27282d"/><stop offset="1.00" stop-color="#202127"/></radialGradient>
+    <radialGradient id="end" cx="42%" cy="25%" r="78%"><stop offset="0.00" stop-color="#45464e"/><stop offset="0.50" stop-color="#25262c"/><stop offset="1.00" stop-color="#101114"/></radialGradient>
+    <linearGradient id="handle" x1="0" y1=".38" x2=".9" y2=".62"><stop offset="0" stop-color="#121318"/><stop offset=".16" stop-color="#37383f"/><stop offset=".42" stop-color="#24252b"/><stop offset=".77" stop-color="#1b1c22"/><stop offset="1" stop-color="#090a0e"/></linearGradient>
+  </defs>
+  <path d="M10 292C-2 351 29 384 72 376Q108 371 125 310Z" fill="url(#end)"/>
+  <path d="M71 49Q110 39 173 51L198 193L153 255C142 250 142 266 115 333C91 349 18 338 6 312C-2 265 23 145 48 87Z" fill="url(#handle)" stroke="#16171c"/>
+  <path d="M10 317Q44 347 114 334" fill="none" stroke="white" opacity=".05"/>
+  <g transform="translate(560 0) scale(-1 1)"><path d="M10 292C-2 351 29 384 72 376Q108 371 125 310Z" fill="url(#end)"/>
+  <path d="M71 49Q110 39 173 51L198 193L153 255C142 250 142 266 115 333C91 349 18 338 6 312C-2 265 23 145 48 87Z" fill="url(#handle)" stroke="#16171c"/>
+  <path d="M10 317Q44 347 114 334" fill="none" stroke="white" opacity=".05"/></g>
+  <path fill="#1c1d21" d="M71 56L82 23H140L150 52ZM489 56L478 23H420L410 52Z"/>
+  <path d="M68 56Q81 45 151 49H409Q479 45 492 56L514 108L403 249H157L46 108Z" fill="url(#body)"/>
+  <circle cx="192" cy="215" r="53" fill="#101115"/>
+  <circle cx="192" cy="211" r="50" fill="url(#rim)"/>
+  <circle cx="107" cy="137" r="67" fill="#000" opacity=".38"/>
+  <circle cx="107" cy="135" r="66" fill="url(#well)" stroke="#1b1c21"/>
+  <path d="M48 106A66 66 0 0 1 147 83" fill="none" stroke="#515259" opacity=".55"/>
+  <g transform="translate(560 0) scale(-1 1)"><circle cx="192" cy="215" r="53" fill="#101115"/>
+  <circle cx="192" cy="211" r="50" fill="url(#rim)"/>
+  <circle cx="107" cy="137" r="67" fill="#000" opacity=".38"/>
+  <circle cx="107" cy="135" r="66" fill="url(#well)" stroke="#1b1c21"/>
+  <path d="M48 106A66 66 0 0 1 147 83" fill="none" stroke="#515259" opacity=".55"/></g>
+  <g font-family="Arial" font-size="8" font-weight="bold" fill="#dddde1" text-anchor="middle"><text x="166" y="61">SHARE</text><text x="394" y="61">OPTIONS</text></g>
+  <path d="M260 168h41M264 175h33M268 182h25" stroke="#040507" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 8"/>
+  <circle cx="280" cy="212" r="16" fill="#08090d" stroke="#25262c"/>
+  <path d="M276 218v-16q13 2 12 8q0 5-5 4v-6q0-2-3-3v15zM274 212l-7 3q-3 2 7 3l-3-2 3-1zM282 216q8-4 10-2q2 2-10 5l5-3z" fill="#dedee1"/>
+  <path d="M257 247h46" stroke="#050609" stroke-width="4"/>
+</svg>

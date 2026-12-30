@@ -145,6 +145,7 @@ function ViewerApp(): React.ReactElement {
         if (nativeInput) return;
         setSnapshot({
           ...createEmptySnapshot(nextLayout),
+          triggerLevels: state.triggerLevels,
           dpad: state.dpad,
           stickClass: state.stick,
           pressedButtons: state.buttons,
@@ -208,6 +209,7 @@ function ViewerApp(): React.ReactElement {
       <GamepadView
         layout={layout}
         stickClass={snapshot.stickClass}
+        triggerLevels={snapshot.triggerLevels}
         pressedButtons={snapshot.pressedButtons}
         dpad={snapshot.dpad}
         padSticks={snapshot.padSticks}

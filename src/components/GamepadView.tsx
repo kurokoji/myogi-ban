@@ -33,6 +33,7 @@ export interface GamepadViewProps {
   padSticks?: PadStickStates;
   layout: Layout;
   stickClass: string;
+  triggerLevels?: Record<number, number>;
   pressedButtons: boolean[];
   backgroundOpacity?: number;
   editorMode?: boolean;
@@ -680,6 +681,7 @@ export function GamepadView(props: GamepadViewProps): React.ReactElement {
         )}
         <ButtonLayer
           layout={layout}
+          triggerLevels={props.triggerLevels}
           pressedButtons={pressedButtons}
           editorMode={editorMode}
           selectedButtonIndex={selectedButtonIndex}

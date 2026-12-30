@@ -54,7 +54,8 @@
       "textSize": 24,
       "color": "#37373a",
       "textColor": "#79baff",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "cross"
     },
     {
       "position": {
@@ -71,7 +72,8 @@
       "textSize": 24,
       "color": "#37373a",
       "textColor": "#ff7496",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "circle"
     },
     {
       "position": {
@@ -88,7 +90,8 @@
       "textSize": 24,
       "color": "#37373a",
       "textColor": "#ef98ed",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "square"
     },
     {
       "position": {
@@ -105,7 +108,8 @@
       "textSize": 24,
       "color": "#37373a",
       "textColor": "#3cdabe",
-      "shape": "circle"
+      "shape": "circle",
+      "icon": "triangle"
     },
     {
       "position": {
@@ -187,10 +191,11 @@
       "pressedPosition": {},
       "pressedSize": {},
       "text": "⋮",
-      "textSize": 16,
+      "textSize": 12,
       "color": "#222328",
       "textColor": "#eff2f8",
-      "shape": "pill"
+      "shape": "pill",
+      "icon": "create"
     },
     {
       "position": {
@@ -207,7 +212,8 @@
       "textSize": 12,
       "color": "#222328",
       "textColor": "#eff2f8",
-      "shape": "pill"
+      "shape": "pill",
+      "icon": "options"
     },
     {
       "position": {

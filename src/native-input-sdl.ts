@@ -2,6 +2,7 @@ import {
   inputFrameFromNativeGamepad,
   type NativeGamepadState,
   type NativeInputSource,
+  triggerRest,
 } from "./native-input";
 
 interface SdlControllerInstance extends NativeGamepadState {
@@ -9,14 +10,48 @@ interface SdlControllerInstance extends NativeGamepadState {
   close(): void;
 }
 
+interface SdlDevice {
+  id: number;
+  mapping?: string | null;
+}
+
+interface RawJoystick {
+  readonly buttons: readonly boolean[];
+  readonly closed: boolean;
+  on(
+    event: "buttonDown" | "buttonUp",
+    listener: (event: { button: number }) => void,
+  ): unknown;
+  close(): void;
+}
+
 /** The slice of `@kmamal/sdl` that is used, so tests can fake it. */
 export interface SdlModule {
+  joystick?: {
+    devices: readonly SdlDevice[];
+    openDevice(device: SdlDevice): RawJoystick;
+  };
   controller: {
-    devices: readonly unknown[];
+    devices: readonly SdlDevice[];
     openDevice(device: unknown): SdlControllerInstance;
     on(event: string, listener: (...args: never[]) => void): unknown;
     off(event: string, listener: (...args: never[]) => void): unknown;
   };
+}
+
+// @kmamal/sdl omits touchpad from its named controller buttons. SDL's
+// mapping identifies the raw button on the matching joystick instance.
+function openTouchpad(sdl: SdlModule, device: SdlDevice) {
+  const match = device.mapping?.match(/(?:^|,)touchpad:b(\d+)(?:,|$)/);
+  if (!match || !sdl.joystick) return;
+  const source = sdl.joystick.devices.find((item) => item.id === device.id);
+  if (!source) return;
+  try {
+    return { raw: sdl.joystick.openDevice(source), index: Number(match[1]) };
+  } catch {
+    // A missing raw device must not disable the rest of the controller.
+    return;
+  }
 }
 
 const CHANGE_EVENTS = ["buttonDown", "buttonUp", "axisMotion"] as const;
@@ -27,18 +62,48 @@ export function createSdlInputSource(sdl: SdlModule): NativeInputSource {
       let active: SdlControllerInstance | null = null;
       let subscribed = true;
 
-      const open = (device: unknown): void => {
+      let touchpad: ReturnType<typeof openTouchpad>;
+      const closeTouchpad = () => {
+        const raw = touchpad?.raw;
+        touchpad = undefined;
+        if (raw && !raw.closed) raw.close();
+      };
+      const open = (device: SdlDevice): void => {
         const controller = sdl.controller.openDevice(device);
         active = controller;
+        touchpad = openTouchpad(sdl, device);
+        let rest = triggerRest(controller);
+        let awaitingAxes =
+          controller.axes.leftTrigger === undefined &&
+          controller.axes.rightTrigger === undefined;
         const emit = (): void => {
           if (subscribed && active === controller) {
-            listener(inputFrameFromNativeGamepad(controller));
+            if (
+              awaitingAxes &&
+              (controller.axes.leftTrigger !== undefined ||
+                controller.axes.rightTrigger !== undefined)
+            ) {
+              rest = triggerRest(controller);
+              awaitingAxes = false;
+            }
+            const frame = inputFrameFromNativeGamepad(controller, rest);
+            if (touchpad)
+              frame.buttons[17] =
+                !touchpad.raw.closed &&
+                touchpad.raw.buttons[touchpad.index] === true;
+            listener(frame);
           }
         };
+        for (const event of ["buttonDown", "buttonUp"] as const) {
+          touchpad?.raw.on(event, ({ button }) => {
+            if (button === touchpad?.index) emit();
+          });
+        }
         for (const event of CHANGE_EVENTS) controller.on(event, emit);
         controller.on("close", () => {
           if (active !== controller) return;
           active = null;
+          closeTouchpad();
           if (subscribed) listener(null);
         });
       };
@@ -53,6 +118,7 @@ export function createSdlInputSource(sdl: SdlModule): NativeInputSource {
       return () => {
         subscribed = false;
         sdl.controller.off("deviceAdd", openIfIdle);
+        closeTouchpad();
         active?.close();
         active = null;
       };

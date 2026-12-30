@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="104" viewBox="0 0 184 104">
+  <title>DUALSHOCK 4 Touchpad</title>
+  <defs><linearGradient id="surface" x2="0" y2="1"><stop offset="0" stop-color="#66666e"/><stop offset=".16" stop-color="#121318"/><stop offset="1" stop-color="#1d1e22"/></linearGradient></defs>
+  <path d="M5 2H179Q182 2 182 7V91Q182 102 171 102H13Q2 102 2 91V7Q2 2 5 2Z" fill="url(#surface)" stroke="#101114" stroke-width="3"/>
+  <path d="M9 22h166 M9 27h166 M9 32h166 M9 37h166 M9 42h166 M9 47h166 M9 52h166 M9 57h166 M9 62h166 M9 67h166 M9 72h166 M9 77h166 M9 82h166 M9 87h166 M9 92h166" stroke="#090a0c" stroke-opacity=".45" stroke-linecap="round" stroke-width="2" stroke-dasharray=".1 6"/>
+  <path d="M16 17H168" stroke="#317cdb" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -30,6 +30,7 @@ export function PadStickLayer({
           <div
             key={side}
             data-pad-stick={side}
+            data-cap-style={stick.capStyle}
             role="img"
             aria-label={t(side === "left" ? "leftPadStick" : "rightPadStick")}
             onMouseDown={
@@ -61,7 +62,9 @@ export function PadStickLayer({
                 transform: `translate(-50%, -50%) translate(${state.x * stick.size * 0.18}px, ${state.y * stick.size * 0.18}px)`,
               }}
             >
-              <span>{side === "left" ? "L" : "R"}</span>
+              {stick.capStyle !== "rubber" && (
+                <span>{side === "left" ? "L" : "R"}</span>
+              )}
             </div>
           </div>
         );

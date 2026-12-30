@@ -35,16 +35,6 @@ body {
   padding-top: 10px;
 }
 
-.inspector-tabs .panel {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.inspector-tabs .panel h2 {
-  display: none;
-}
-
 .sidebar-header {
   margin-bottom: 10px;
 }
@@ -135,6 +125,16 @@ body {
   font-size: 12px;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.inspector-tabs .panel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.inspector-tabs .panel h2 {
+  display: none;
 }
 
 .sidebar-accordion .mantine-Accordion-control {

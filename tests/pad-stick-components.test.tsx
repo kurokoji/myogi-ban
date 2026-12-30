@@ -349,3 +349,176 @@ test("light D-pad keys use a shaded rim and a brighter highlight", () => {
     "color-mix(in srgb, #e9ebf4 40%, white)",
   );
 });
+
+test("analog trigger fill follows travel independently of the digital threshold and resets on release", async () => {
+  const { deserializeLayoutDocument } = await import("../src/layout-document");
+  const layout = deserializeLayoutDocument(
+    JSON.parse(readFileSync("public/layout/xbox-pad/layout.json", "utf8")),
+  );
+  layout.background.image = "";
+  const render = (levels?: Record<number, number>) => (
+    <GamepadView
+      layout={layout}
+      stickClass="stick"
+      pressedButtons={
+        levels ? [false, false, false, false, false, false, false, true] : []
+      }
+      triggerLevels={levels}
+    />
+  );
+  const view = renderComponent(render({ 6: 0.25, 7: 0.8, 5: 1 }));
+  function fill(index: number) {
+    const button = view.container.querySelector<HTMLElement>(`#button${index}`);
+    assert.ok(button);
+    return button.style.getPropertyValue("--trigger-fill");
+  }
+  assert.equal(fill(6), "25%");
+  assert.equal(fill(7), "80%");
+  assert.equal(fill(5), "");
+  view.rerender(render({ 6: 1, 7: 0 }));
+  assert.equal(fill(6), "100%");
+  assert.equal(fill(7), "0%");
+  view.rerender(render());
+  assert.equal(fill(6), "");
+});
+
+test("trigger fill includes the pressed border and matches a normal button at full travel", () => {
+  const layout = createDefaultLayout();
+  Object.assign(layout.buttons[0], {
+    useCss: true,
+    analogTrigger: true,
+    cssBorderMatchesColor: false,
+    cssPressedBorderColor: "#ff9933",
+    cssPressedColor: "#2288ee",
+  });
+  const render = (level?: number) => (
+    <GamepadView
+      layout={layout}
+      stickClass="stick"
+      pressedButtons={[true]}
+      triggerLevels={level === undefined ? undefined : { 0: level }}
+    />
+  );
+  const view = renderComponent(render(0.6));
+  const button = view.container.querySelector<HTMLElement>("#button0");
+  assert.ok(button);
+  const fill = button.querySelector<HTMLElement>(".button-css.button-pressed");
+  assert.ok(fill);
+  assert.equal(fill.style.getPropertyValue("--button-border-color"), "#ff9933");
+  assert.equal(fill.style.getPropertyValue("--button-color"), "#2288ee");
+  view.rerender(render(1));
+  const fullButton = view.container.querySelector<HTMLElement>("#button0");
+  assert.ok(fullButton);
+  const full = fullButton.style.getPropertyValue("--button-border-color");
+  assert.equal(full, "#ff9933");
+  assert.ok(fullButton.classList.contains("button-pressed"));
+  view.rerender(render());
+  assert.equal(
+    view.container
+      .querySelector<HTMLElement>("#button0")
+      ?.style.getPropertyValue("--button-border-color"),
+    full,
+  );
+});
+
+test("PS touchpad switches images on browser button 17 and restores on release", async () => {
+  const { deserializeLayoutDocument } = await import("../src/layout-document");
+  const { readGamepadSnapshot } = await import("../src/gamepad-state");
+  const layout = deserializeLayoutDocument(
+    JSON.parse(
+      readFileSync("public/layout/playstation-pad/layout.json", "utf8"),
+    ),
+  );
+  layout.background.image = "";
+  const manager = {
+    isButtonPressed: (index: number, gamepad: Gamepad) =>
+      gamepad.buttons[index]?.pressed ?? false,
+  } as unknown as import("../src/gamepad").GamepadManager;
+  for (const pressed of [false, true, false]) {
+    const gamepad = {
+      axes: [],
+      buttons: Array.from({ length: 18 }, (_, i) => ({
+        pressed: i === 17 && pressed,
+        value: 0,
+      })),
+    } as Gamepad;
+    const state = readGamepadSnapshot(
+      manager,
+      gamepad,
+      layout,
+      layout.buttonMappings ?? [],
+      layout.stickMappings ?? [],
+    );
+    assert.deepEqual(state.inputs, pressed ? [10] : []);
+    const view = renderComponent(
+      <GamepadView
+        layout={layout}
+        stickClass="stick"
+        pressedButtons={state.pressedButtons}
+      />,
+    );
+    const touch = view.container.querySelector<HTMLElement>("#button10");
+    assert.ok(touch);
+    assert.ok(
+      touch.style.backgroundImage.includes(
+        pressed ? "touchpad-pressed.svg" : "touchpad.svg",
+      ),
+    );
+    view.unmount();
+  }
+});
+
+test("saved button icons render as centered vectors while preserving the original text", async () => {
+  const { deserializeLayoutDocument, serializeLayoutDocument } = await import(
+    "../src/layout-document"
+  );
+  const layout = createDefaultLayout();
+  layout.totalbuttonshow = 12;
+  const icons = [
+    "cross",
+    "circle",
+    "square",
+    "triangle",
+    "a",
+    "b",
+    "x",
+    "y",
+    "view",
+    "menu",
+    "create",
+    "options",
+  ] as const;
+  for (const [i, icon] of icons.entries()) {
+    Object.assign(layout.buttons[i], {
+      icon,
+      text: "custom",
+      cssTextColor: "#ff8844",
+      cssTextSize: "22",
+      cssTextRotation: "45",
+    });
+  }
+  const saved = deserializeLayoutDocument(serializeLayoutDocument(layout));
+  const view = renderComponent(
+    <GamepadView layout={saved} pressedButtons={[true]} stickClass="stick" />,
+  );
+  for (const [i, icon] of icons.entries()) {
+    assert.equal(saved.buttons[i].text, "custom");
+    const button = view.container.querySelector<HTMLElement>(`#button${i}`);
+    assert.ok(button);
+    const svg = button.querySelector("svg");
+    assert.ok(svg, icon);
+    assert.equal(svg.getAttribute("viewBox"), "0 0 24 24");
+    assert.equal(svg.getAttribute("data-icon"), icon);
+    assert.equal(svg.querySelectorAll("path").length, 1);
+    assert.equal(button.textContent?.includes("custom"), false);
+    assert.equal(
+      button.style.getPropertyValue("--button-text-color"),
+      "#ff8844",
+    );
+    assert.equal(button.style.getPropertyValue("--button-text-size"), "22px");
+    assert.equal(
+      button.style.getPropertyValue("--button-text-rotation"),
+      "45deg",
+    );
+  }
+});

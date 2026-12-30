@@ -682,6 +682,7 @@ function EditorApp(): React.ReactElement {
               <GamepadView
                 layout={layout}
                 stickClass={snapshot.stickClass}
+                triggerLevels={snapshot.triggerLevels}
                 pressedButtons={snapshot.pressedButtons}
                 dpad={snapshot.dpad}
                 onDpadPositionChange={(position) =>

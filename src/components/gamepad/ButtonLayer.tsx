@@ -3,16 +3,19 @@ import { resolveButtonAppearance } from "../../button-appearance";
 import { layoutAssetDirectory } from "../../layout-image";
 import { type CSSVariableStyle, cssVariables } from "../../style-types";
 import type { ButtonLayout, ButtonShape, Layout } from "../../types";
+import { ButtonIcon } from "./ButtonIcon";
 
 function buttonRadiusForShape(shape: ButtonShape): string {
   if (shape === "square") return "0";
   if (shape === "rounded") return "8px";
+  if (shape === "trigger") return "50% 50% 12% 12% / 70% 70% 15% 15%";
   if (shape === "pill") return "9999px";
   return "50%";
 }
 
 interface ButtonLayerProps {
   layout: Layout;
+  triggerLevels?: Record<number, number>;
   pressedButtons: boolean[];
   editorMode: boolean;
   selectedButtonIndex: number | null | undefined;
@@ -80,6 +83,7 @@ function buttonStyle(
 
 export function ButtonLayer({
   layout,
+  triggerLevels,
   pressedButtons,
   editorMode,
   selectedButtonIndex,
@@ -94,8 +98,13 @@ export function ButtonLayer({
     <div id="button-area" className="button-area">
       {Array.from({ length: layout.totalbuttonshow }, (_, index) => {
         const button = layout.buttons[index] || defaultButton;
-        const pressed = pressedButtons[index] || false;
         const appearance = resolveButtonAppearance(button, defaultButton);
+        const level =
+          button.analogTrigger && appearance.useCss
+            ? triggerLevels?.[index]
+            : undefined;
+        const pressed =
+          level === undefined ? !!pressedButtons[index] : level >= 1;
         const label = button.text ?? defaultButton.text ?? "";
         const className = `gamepad-button button${index} ${pressed ? "button-pressed" : "button-released"} ${appearance.useCss ? "button-css" : ""} ${editorMode && (selectedButtonIndex === index || selected.has(index)) ? "button-selected" : ""}`;
         return (
@@ -124,15 +133,38 @@ export function ButtonLayer({
             }
             style={{
               ...buttonStyle(layout, button, defaultButton, pressed),
+              ...(level === undefined
+                ? {}
+                : cssVariables({ "--trigger-fill": `${level * 100}%` })),
               cursor: editorMode ? "move" : undefined,
             }}
           >
-            {label && (
+            {level !== undefined && level > 0 && level < 1 && (
               <span
-                className={`gamepad-button-label ${appearance.textOutline ? "gamepad-button-label-outline" : ""}`}
+                aria-hidden="true"
+                className="button-css button-pressed trigger-fill"
+                style={cssVariables<CSSVariableStyle>({
+                  "--button-color": appearance.pressedColor,
+                  "--button-border-color": appearance.pressedBorderColor,
+                })}
+              />
+            )}
+            {button.icon ? (
+              <span
+                className="gamepad-button-icon"
+                role="img"
+                aria-label={button.icon}
               >
-                {label}
+                <ButtonIcon name={button.icon} />
               </span>
+            ) : (
+              label && (
+                <span
+                  className={`gamepad-button-label ${appearance.textOutline ? "gamepad-button-label-outline" : ""}`}
+                >
+                  {label}
+                </span>
+              )
             )}
           </div>
         );

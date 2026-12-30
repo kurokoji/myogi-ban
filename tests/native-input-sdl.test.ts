@@ -145,3 +145,68 @@ test("native input is unavailable, not fatal, when SDL cannot be loaded", () => 
   assert.deepEqual(frames, []);
   assert.match(messages[0], /sdl.node missing/);
 });
+
+test("SDL preserves independent trigger travel for zero and half resting axes", () => {
+  const { sdl, opened } = createFakeSdl([0]);
+  const frames: (InputFrame | null)[] = [];
+  createSdlInputSource(sdl).subscribe((frame) => frames.push(frame));
+  const pad = opened[0];
+  for (const [leftTrigger, rightTrigger] of [
+    [0.5000076, 0],
+    [0.75, 0.25],
+    [1, 1],
+    [0.5000076, 0],
+  ]) {
+    pad.axes = { leftTrigger, rightTrigger };
+    pad.emit("axisMotion");
+  }
+  assert.deepEqual(
+    frames.map((frame) => frame?.triggers),
+    [
+      [0, 0],
+      [0.5, 0.25],
+      [1, 1],
+      [0, 0],
+    ],
+  );
+});
+
+test("SDL maps the active controller's raw touchpad click to button 17 and releases the joystick", () => {
+  const { sdl, opened, devices } = createFakeSdl([42]);
+  Object.assign(devices[0], {
+    mapping: "guid,Wireless Controller,a:b0,touchpad:b13,platform:Windows,",
+  });
+  const raw = Object.assign(new EventEmitter(), {
+    buttons: Array<boolean>(16).fill(false),
+    closed: false,
+    close() {
+      this.closed = true;
+    },
+  });
+  const joystick = {
+    devices: [{ id: 5 }, { id: 42 }],
+    openDevice(device: unknown) {
+      assert.equal(device, this.devices[1]);
+      return raw;
+    },
+  };
+  const frames: (InputFrame | null)[] = [];
+  const stop = createSdlInputSource({ ...sdl, joystick }).subscribe((frame) =>
+    frames.push(frame),
+  );
+  try {
+    raw.buttons[13] = true;
+    raw.emit("buttonDown", { button: 13 });
+    assert.equal(frames.at(-1)?.buttons[17], true);
+    opened[0].buttons.a = true;
+    opened[0].emit("buttonDown", { button: "a" });
+    assert.equal(frames.at(-1)?.buttons[17], true);
+    raw.buttons[13] = false;
+    raw.emit("buttonUp", { button: 13 });
+    assert.equal(frames.at(-1)?.buttons[17], false);
+    assert.equal(frames.at(-1)?.buttons[0], true);
+  } finally {
+    stop();
+  }
+  assert.equal(raw.closed, true);
+});

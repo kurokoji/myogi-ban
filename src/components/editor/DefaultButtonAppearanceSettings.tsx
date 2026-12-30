@@ -101,6 +101,7 @@ export function DefaultButtonAppearanceSettings({
               data={[
                 { value: "circle", label: t("shapeCircle") },
                 { value: "pill", label: t("shapePill") },
+                { value: "trigger", label: t("shapeTrigger") },
                 { value: "rounded", label: t("shapeRounded") },
                 { value: "square", label: t("shapeSquare") },
               ]}

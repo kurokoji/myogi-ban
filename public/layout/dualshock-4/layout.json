@@ -1,0 +1,320 @@
+{
+  "formatVersion": 3,
+  "id": "dualshock-4",
+  "name": "PS4 Pad (DUALSHOCK 4)",
+  "stick": {
+    "visible": false,
+    "position": {
+      "x": 190,
+      "y": 235
+    },
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "color": "#93c5fd",
+    "plateColor": "#141820",
+    "transitionSeconds": 0.02,
+    "easing": "ease"
+  },
+  "buttonDefaults": {
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "size": {
+      "width": 40,
+      "height": 40
+    },
+    "pressedPosition": {},
+    "pressedSize": {},
+    "useCss": true,
+    "color": "#222328",
+    "pressedColor": "#53caff",
+    "textColor": "#f5f6fb",
+    "textSize": 12,
+    "bold": true,
+    "shape": "circle",
+    "transitionSeconds": 0,
+    "easing": "linear"
+  },
+  "buttons": [
+    {
+      "position": {
+        "x": 453,
+        "y": 176
+      },
+      "size": {
+        "width": 39,
+        "height": 39
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "×",
+      "textSize": 23,
+      "color": "#37383e",
+      "textColor": "#83bdfd",
+      "shape": "circle",
+      "icon": "cross"
+    },
+    {
+      "position": {
+        "x": 494,
+        "y": 135
+      },
+      "size": {
+        "width": 39,
+        "height": 39
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "○",
+      "textSize": 23,
+      "color": "#37383e",
+      "textColor": "#fc7077",
+      "shape": "circle",
+      "icon": "circle"
+    },
+    {
+      "position": {
+        "x": 412,
+        "y": 135
+      },
+      "size": {
+        "width": 39,
+        "height": 39
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "□",
+      "textSize": 23,
+      "color": "#37383e",
+      "textColor": "#f397cd",
+      "shape": "circle",
+      "icon": "square"
+    },
+    {
+      "position": {
+        "x": 453,
+        "y": 94
+      },
+      "size": {
+        "width": 39,
+        "height": 39
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "△",
+      "textSize": 23,
+      "color": "#37383e",
+      "textColor": "#57dac0",
+      "shape": "circle",
+      "icon": "triangle"
+    },
+    {
+      "position": {
+        "x": 111,
+        "y": 44
+      },
+      "size": {
+        "width": 78,
+        "height": 21
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "L1",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 449,
+        "y": 44
+      },
+      "size": {
+        "width": 78,
+        "height": 21
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "R1",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "rounded"
+    },
+    {
+      "position": {
+        "x": 111,
+        "y": 15
+      },
+      "size": {
+        "width": 61,
+        "height": 29
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "L2",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "trigger",
+      "analogTrigger": true
+    },
+    {
+      "position": {
+        "x": 449,
+        "y": 15
+      },
+      "size": {
+        "width": 61,
+        "height": 29
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "R2",
+      "textSize": 12,
+      "color": "#222328",
+      "textColor": "#eff2f8",
+      "shape": "trigger",
+      "analogTrigger": true
+    },
+    {
+      "position": {
+        "x": 166,
+        "y": 80
+      },
+      "size": {
+        "width": 17,
+        "height": 29
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "⋮",
+      "textSize": 12,
+      "color": "#37383e",
+      "textColor": "#a5a6af",
+      "shape": "pill",
+      "icon": "create"
+    },
+    {
+      "position": {
+        "x": 394,
+        "y": 80
+      },
+      "size": {
+        "width": 17,
+        "height": 29
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "text": "≡",
+      "textSize": 12,
+      "color": "#37383e",
+      "textColor": "#a5a6af",
+      "shape": "pill",
+      "icon": "options"
+    },
+    {
+      "position": {
+        "x": 280,
+        "y": 101
+      },
+      "size": {
+        "width": 184,
+        "height": 104
+      },
+      "pressedPosition": {},
+      "pressedSize": {},
+      "useCss": false,
+      "releasedImage": "touchpad.svg",
+      "pressedImage": "touchpad-pressed.svg"
+    }
+  ],
+  "background": {
+    "visible": true,
+    "opacity": 1,
+    "scale": 1,
+    "size": {
+      "width": 560,
+      "height": 380
+    },
+    "image": "background.svg",
+    "useCss": false,
+    "color": "#202632",
+    "borderRadius": 0
+  },
+  "guides": {
+    "vertical": [],
+    "horizontal": []
+  },
+  "mappings": {
+    "buttons": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      17
+    ],
+    "stick": [
+      2010100,
+      1010100,
+      2000100,
+      1000100
+    ]
+  },
+  "padSticks": {
+    "left": {
+      "visible": true,
+      "size": 82,
+      "baseColor": "#101114",
+      "capStyle": "rubber",
+      "capColor": "#38383f",
+      "pressedColor": "#93c5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 192,
+      "y": 211,
+      "axisX": 0,
+      "axisY": 1,
+      "button": 10
+    },
+    "right": {
+      "visible": true,
+      "size": 82,
+      "baseColor": "#101114",
+      "capStyle": "rubber",
+      "capColor": "#38383f",
+      "pressedColor": "#93c5fd",
+      "deadzone": 0.1,
+      "invertX": false,
+      "invertY": false,
+      "x": 368,
+      "y": 211,
+      "axisX": 2,
+      "axisY": 3,
+      "button": 11
+    }
+  },
+  "dpad": {
+    "visible": true,
+    "x": 107,
+    "y": 135,
+    "size": 99,
+    "shape": "split",
+    "showBase": false,
+    "showArrows": true,
+    "color": "#292a2d",
+    "baseColor": "#c5cad7",
+    "pressedColor": "#53caff"
+  }
+}

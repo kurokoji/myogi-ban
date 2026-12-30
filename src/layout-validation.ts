@@ -1,4 +1,5 @@
 import { MAX_VISIBLE_BUTTONS } from "./app-constants";
+import { isButtonIcon } from "./button-icons";
 import { isDpad } from "./dpad";
 import { deserializeLayoutDocument } from "./layout-document";
 import { isPadSticks } from "./pad-sticks";
@@ -42,6 +43,7 @@ const buttonStrings = [
   "cssTextRotation",
 ];
 const buttonBooleans = [
+  "analogTrigger",
   "useCss",
   "cssBorderMatchesColor",
   "cssTextBold",
@@ -51,6 +53,8 @@ const buttonBooleans = [
 
 function validateButton(value: unknown): void {
   if (!object(value)) throw new InvalidLayoutError();
+  if ("icon" in value && !isButtonIcon(value.icon))
+    throw new InvalidLayoutError();
   for (const key of buttonStrings)
     if (key in value && typeof value[key] !== "string")
       throw new InvalidLayoutError();
@@ -59,7 +63,9 @@ function validateButton(value: unknown): void {
       throw new InvalidLayoutError();
   if (
     "cssShape" in value &&
-    !["circle", "pill", "rounded", "square"].includes(String(value.cssShape))
+    !["circle", "pill", "rounded", "square", "trigger"].includes(
+      String(value.cssShape),
+    )
   )
     throw new InvalidLayoutError();
 }
