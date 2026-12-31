@@ -1,6 +1,34 @@
 import type { TranslationKey } from "./keys";
 
 export const enTranslation = {
+  guideChoose: "Choose a layout",
+  guideChooseHint:
+    "Expand Layout on the left. Choose your controller under Open layout to load it in the preview.",
+  guideMove: "Move a button",
+  guideMoveHint:
+    "Drag a button in the preview. Use the settings on the right to fine-tune its position and size.",
+  guideMap: "Map a controller input",
+  guideMapHint:
+    "Connect your controller. Click a preview button, press the physical button you want to assign, then press it again to check that it lights up.",
+  guideSave: "Save your layout",
+  guideSaveHint:
+    "Choose Save As, enter a name and save. Your copy appears alongside the original built-in layout.",
+  guidePlugin: "Install the OBS plugin (recommended on Windows)",
+  guidePluginHint:
+    "In the OBS panel on the left of Myogi Ban, click Download OBS plugin. When the download finishes, click Install OBS plugin and follow the prompts. If the latest plugin is already installed, go to the next step.",
+  guideObs: "Add Myogi Ban to OBS",
+  guideObsHint:
+    "Restart OBS after installation. Click + in Sources and choose Myogi Ban. The app launches automatically and the source matches your default layout size.",
+  guideSources: "Sources",
+  guideAddSource: "Add source",
+  guidePause: "Pause",
+  guidePlay: "Play",
+  guideBack: "Back",
+  guideNext: "Next",
+  guideDone: "Finish",
+  guideBrowser:
+    "Without the plugin, copy the viewer URL from the OBS panel into a Browser source. Match its width and height to the Background settings.",
+  usageGuide: "How to use",
   dpadShape: "Shape",
   dpadSplit: "Split",
   dpadCross: "Cross",

@@ -41,6 +41,7 @@ import { SidebarAccordion } from "./components/editor/SidebarAccordion";
 import { ThemeControl } from "./components/editor/ThemeControl";
 import { UpdateCheckButton } from "./components/editor/UpdateCheckButton";
 import { UpdatePopup } from "./components/editor/UpdatePopup";
+import { UsageGuide } from "./components/editor/UsageGuide";
 import { WhatsNewPopup } from "./components/editor/WhatsNewPopup";
 import { GamepadView } from "./components/GamepadView";
 import {
@@ -478,16 +479,7 @@ function EditorApp(): React.ReactElement {
         onConfirm={confirmClose}
         onCancel={cancelClose}
       />
-      <UpdatePopup
-        status={updateStatus.status}
-        dismissed={updateStatus.dismissed}
-        actionError={updateStatus.actionError}
-        installing={updateStatus.installing}
-        onClose={updateStatus.dismiss}
-        onDownload={updateStatus.download}
-        onInstall={updateStatus.install}
-      />
-      <WhatsNewPopup notes={whatsNew.popup} onClose={whatsNew.dismiss} />
+
       <aside id="sidebar">
         <div className="sidebar-header">
           <div className="sidebar-title-row">
@@ -508,6 +500,18 @@ function EditorApp(): React.ReactElement {
             <IconBrandGithub size={14} />
             {REPO_NAME}
           </Anchor>
+          <UsageGuide>
+            <UpdatePopup
+              status={updateStatus.status}
+              dismissed={updateStatus.dismissed}
+              actionError={updateStatus.actionError}
+              installing={updateStatus.installing}
+              onClose={updateStatus.dismiss}
+              onDownload={updateStatus.download}
+              onInstall={updateStatus.install}
+            />
+            <WhatsNewPopup notes={whatsNew.popup} onClose={whatsNew.dismiss} />
+          </UsageGuide>
           <div className="update-check-row">
             <UpdateCheckButton
               checking={updateStatus.checking}

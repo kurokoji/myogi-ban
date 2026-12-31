@@ -835,3 +835,105 @@ body {
 .editor-context-menu-item-danger {
   color: var(--mantine-color-red-6);
 }
+
+.guide-demo {
+  display: block;
+  width: 100%;
+  background: #151725;
+  border-radius: 12px;
+  fill: #f5f6ff;
+  font-size: 14px;
+}
+.guide-demo * {
+  animation-play-state: inherit;
+}
+.guide-travel,
+.guide-reveal,
+.guide-result,
+.guide-flash {
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+}
+.guide-travel {
+  animation-name: guide-travel;
+}
+.guide-reveal {
+  animation-name: guide-reveal;
+}
+.guide-result {
+  animation-name: guide-result;
+}
+.guide-flash {
+  animation-name: guide-flash;
+}
+@keyframes guide-travel {
+  0%,
+  28%,
+  100% {
+    transform: translate(0, 0);
+  }
+  57%,
+  89% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes guide-reveal {
+  0%,
+  15%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes guide-result {
+  0%,
+  54%,
+  100% {
+    opacity: 0;
+  }
+  63%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes guide-flash {
+  60%,
+  81% {
+    fill: #00bda2;
+    stroke: #1fffd0;
+    stroke-width: 4px;
+  }
+  0%,
+  53%,
+  71%,
+  92%,
+  100% {
+    fill: #7955ea;
+    stroke-width: 0;
+  }
+}
+
+.guide-demo[data-static-start="true"] * {
+  animation-delay: -2.5s;
+}
+
+.guide-download {
+  transform-origin: 25px 0;
+  animation-name: guide-download;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+}
+@keyframes guide-download {
+  0%,
+  8%,
+  100% {
+    transform: scaleX(0);
+  }
+  27%,
+  92% {
+    transform: scaleX(1);
+  }
+}

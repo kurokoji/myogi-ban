@@ -1,4 +1,32 @@
 export const jaTranslation = {
+  guideChoose: "レイアウトを選ぶ",
+  guideChooseHint:
+    "左の「レイアウト」を開き、「レイアウトを開く」から使いたい機種を選ぶと、中央のプレビューが切り替わります。",
+  guideMove: "ボタンを動かす",
+  guideMoveHint:
+    "プレビューのボタンをドラッグして配置を調整します。細かく合わせたいときは、右側の設定で位置やサイズを指定できます。",
+  guideMap: "実機のボタンを割り当てる",
+  guideMapHint:
+    "コントローラーを接続し、プレビューのボタンをクリック。割り当て中に実機のボタンを押し、もう一度押して点灯を確認します。",
+  guideSave: "自分のレイアウトを保存する",
+  guideSaveHint:
+    "「名前を付けて保存…」で名前を入力して保存します。組み込みのレイアウトを残したまま、自分用のコピーを作れます。",
+  guidePlugin: "OBSプラグインを入れる（Windows推奨）",
+  guidePluginHint:
+    "Myogi Ban左側の「OBS」で「OBSプラグインをダウンロード」をクリック。完了後に「OBSプラグインをインストール」を押し、画面の案内に従います。最新版を導入済みなら次へ進んでください。",
+  guideObs: "OBSに「Myogi Ban」を追加する",
+  guideObsHint:
+    "インストール後にOBSを起動し直し、「ソース」の＋から「Myogi Ban」を選びます。アプリが自動で起動し、表示サイズもデフォルトレイアウトに合わせて設定されます。",
+  guideSources: "ソース",
+  guideAddSource: "ソースを追加",
+  guidePause: "一時停止",
+  guidePlay: "再生",
+  guideBack: "戻る",
+  guideNext: "次へ",
+  guideDone: "完了",
+  guideBrowser:
+    "プラグインを使わない場合は、左の「OBS」でビューワーのURLをコピーし、ブラウザソースに貼り付けます。幅と高さは「背景」の設定に合わせてください。",
+  usageGuide: "使い方",
   dpadShape: "形状",
   dpadSplit: "分割",
   dpadCross: "十字",
