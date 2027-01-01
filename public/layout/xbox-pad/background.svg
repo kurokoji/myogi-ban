@@ -17,7 +17,7 @@
   <path d="M83 77Q108 44 191 44H280" stroke="#a3a3a4" stroke-opacity=".49" stroke-width="4" fill="none"/></g>
   <circle cx="280" cy="81" r="23" fill="#0a0a0c"/>
   <circle cx="280" cy="81" r="21" fill="url(#medal)"/>
-  <path d="M263 93Q265 82 276 72Q269 66 265 67Q269 62 280 69Q291 62 295 67Q291 66 284 72Q295 82 297 93Q289 83 280 77Q271 83 263 93Z" fill="#363639"/>
+  <path transform="translate(280 81) scale(1.3)" d="M-10-1L0-10L10-1H8V9H3V2H-3V9H-8V-1Z" fill="#363639"/>
   <rect x="264" y="158" width="32" height="19" rx="9" fill="#27272a" stroke="#0e0e11" stroke-width="2"/>
   <path d="M273 166v6h14v-6m-7 2v-6m-3 3 3-3 3 3" stroke="#bcbcc0" fill="none" stroke-width="1.5"/>
 </svg>

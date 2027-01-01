@@ -18,7 +18,7 @@
   <g fill="none" stroke="#34353c" stroke-width="3"><circle cx="190" cy="225" r="49"/><circle cx="370" cy="225" r="49"/></g>
   <g stroke="#050609" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10"><path d="M260 181h41M265 190h31"/></g>
   <path d="M262 168h36" stroke="#b3d6ff" stroke-width="3" stroke-linecap="round"/>
-  <path d="M273 227v-24q19 3 19 12q0 8-8 6v-9q0-3-4-4v21zM271 218l-10 4q-6 4 10 5M283 226q11-6 15-3l-15 6" stroke="#080a0f" stroke-width="2" fill="#393c44"/>
+  <path transform="translate(280 216) scale(1.25)" d="M-10-1L0-10L10-1H8V9H3V2H-3V9H-8V-1Z" fill="#a3a6af"/>
   <rect x="266" y="246" width="28" height="6" rx="3" fill="#41444c" stroke="#08090d"/>
   <circle cx="280" cy="264" r="3" fill="#06070a"/>
 </svg>

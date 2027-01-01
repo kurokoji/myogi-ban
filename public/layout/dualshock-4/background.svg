@@ -28,6 +28,6 @@
   <g font-family="Arial" font-size="8" font-weight="bold" fill="#dddde1" text-anchor="middle"><text x="166" y="61">SHARE</text><text x="394" y="61">OPTIONS</text></g>
   <path d="M260 168h41M264 175h33M268 182h25" stroke="#040507" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 8"/>
   <circle cx="280" cy="212" r="16" fill="#08090d" stroke="#25262c"/>
-  <path d="M276 218v-16q13 2 12 8q0 5-5 4v-6q0-2-3-3v15zM274 212l-7 3q-3 2 7 3l-3-2 3-1zM282 216q8-4 10-2q2 2-10 5l5-3z" fill="#dedee1"/>
+  <path transform="translate(280 212) scale(1)" d="M-10-1L0-10L10-1H8V9H3V2H-3V9H-8V-1Z" fill="#dedee1"/>
   <path d="M257 247h46" stroke="#050609" stroke-width="4"/>
 </svg>

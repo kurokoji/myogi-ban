@@ -491,3 +491,15 @@ test("menu keys match each PlayStation shell finish", () => {
     );
   }
 });
+
+test("console pads share a generic home symbol instead of brand marks", () => {
+  const home = 'd="M-10-1L0-10L10-1H8V9H3V2H-3V9H-8V-1Z"';
+  for (const id of [...playStationPads, "xbox-pad"]) {
+    const svg = readFileSync(
+      join("public/layout", id, "background.svg"),
+      "utf8",
+    );
+    assert.ok(svg.includes(home), id);
+    assert.doesNotMatch(svg, /M276 218v-16|M273 227v-24|M263 93Q265 82/);
+  }
+});
